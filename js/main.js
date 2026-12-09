@@ -13,7 +13,7 @@
   /* ---- THEME ---- */
   var themeToggle = document.getElementById('themeToggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
-  var THEME_COLORS = { light: '#f1f3ee', dark: '#111613' };
+  var THEME_COLORS = { light: '#f2f3f5', dark: '#0e1116' };
 
   function applyThemeUi(theme) {
     if (themeMeta) themeMeta.setAttribute('content', THEME_COLORS[theme]);
