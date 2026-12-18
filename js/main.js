@@ -108,8 +108,11 @@
     });
   }
 
+  var printResume = document.getElementById('printResume');
+  if (printResume) printResume.addEventListener('click', function () { window.print(); });
+
   /* ---- COPY EMAIL ---- */
-  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+  document.querySelectorAll('button[data-copy]').forEach(function (btn) {
     var label = btn.querySelector('.copy-label');
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
