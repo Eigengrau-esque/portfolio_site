@@ -119,9 +119,10 @@
       var status = document.getElementById('copyStatus');
 
       function done(ok) {
-        label.textContent = ok ? 'Copied' : 'Copy failed';
-        if (status) status.textContent = ok ? 'Email address copied' : 'Could not copy the email address';
-        setTimeout(function () { label.textContent = 'Copy email'; }, 2000);
+        if (btn._copyReset) clearTimeout(btn._copyReset);
+        if (label) label.textContent = ok ? 'Copied' : 'Copy email';
+        if (status) status.textContent = ok ? 'Email address copied.' : 'Could not copy automatically. Select and copy the email address above.';
+        btn._copyReset = setTimeout(function () { if (label) label.textContent = 'Copy email'; }, 2500);
       }
       function fallback() {
         var ta = document.createElement('textarea');
@@ -131,6 +132,7 @@
         var ok = false;
         try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
         document.body.removeChild(ta);
+        btn.focus();
         done(ok);
       }
       if (navigator.clipboard && window.isSecureContext) {
