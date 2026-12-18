@@ -18,7 +18,7 @@
   <script>(function(){var t;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light'){t='dark';}var d=document.documentElement;d.setAttribute('data-theme',t);d.classList.add('js');})();</script>
   <link rel="preload" href="../fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css?v=7">
+  <link rel="stylesheet" href="../css/style.css?v=8">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -36,14 +36,14 @@
     </nav>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" tabindex="-1">
 
-    <header class="page-header"><div class="container"><h1>Projects</h1><p class="lede">Systems, cloud automation and application development. Each project includes the tools, scope and evidence of what was built.</p></div></header>
+    <header class="page-header"><div class="container"><h1>Projects</h1><p class="lede">Systems, cloud automation and application development. Explore the technical work first, followed by product and interface projects.</p></div></header>
     <div class="container"><nav class="project-index" aria-label="Jump to a project">
       <a href="#opsproof">OpsProof</a><a href="#smb-lab">Infrastructure Lab</a><a href="#ilicense">iLicense</a><a href="#resqmart">ResQMart</a><a href="#hook">Hook</a>
     </nav></div>
 
-    <section class="section compact-section" id="opsproof" aria-labelledby="opsproof-h"><div class="container featured-project"><div class="project-copy"><p class="project-meta">Personal project · December 2026 – present</p><h2 id="opsproof-h">OpsProof</h2><p class="project-subtitle">Database recovery verification platform</p><p>Runs isolated PostgreSQL backup and restore rehearsals, checks recovered data and stores verifiable evidence. Deployed on Vercel, Render and Neon with a GitHub Actions recovery worker.</p><dl class="project-proof"><div><dt>6/6</dt><dd>Hosted recovery steps passed</dd></div><div><dt>59s</dt><dd>Synthetic recovery execution</dd></div></dl><p class="stack-line">Python · FastAPI · React · TypeScript · PostgreSQL · Docker</p><div class="actions"><a class="btn" href="opsproof.html">Read case study ↗</a><a class="text-link" href="https://eigengrau-esque.github.io/opsproof-showcase/demo/">Try public simulation ↗</a></div></div><figure class="project-figure"><a href="opsproof.html"><img src="../images/opsproof/overview.png" width="1440" height="1000" alt="Actual OpsProof overview after successful historical synthetic recovery"></a><figcaption>Actual application · historical synthetic test capture</figcaption></figure></div></section>
+    <section class="section compact-section" id="opsproof" aria-labelledby="opsproof-h"><div class="container featured-project"><div class="project-copy"><p class="project-meta">Personal project · December 2026 – present</p><h2 id="opsproof-h">OpsProof</h2><p class="project-subtitle">Database recovery verification platform</p><p>Runs isolated PostgreSQL backup and restore rehearsals, checks recovered data and stores verifiable evidence. Deployed on Vercel, Render and Neon with a GitHub Actions recovery worker.</p><dl class="project-proof"><div><dt>6/6</dt><dd>Hosted recovery steps passed</dd></div><div><dt>59s</dt><dd>Synthetic recovery execution</dd></div></dl><p class="stack-line">Python · FastAPI · React · TypeScript · PostgreSQL · Docker</p><div class="actions"><a class="btn" href="opsproof.html">Read case study ↗</a><a class="text-link" href="https://eigengrau-esque.github.io/opsproof-showcase/demo/">Try public simulation ↗</a></div></div><figure class="project-figure"><a href="opsproof.html"><picture><source type="image/webp" srcset="../images/opsproof/overview.webp"><img src="../images/opsproof/overview.png" width="1440" height="1000" alt="Actual OpsProof overview after successful historical synthetic recovery"></picture></a><figcaption>Actual application · historical synthetic test capture</figcaption></figure></div></section>
 <section class="section tint" id="smb-lab" aria-labelledby="smb-h">
       <div class="container split">
         <div class="section-head"><h2 id="smb-h">SMB IT Infrastructure Lab</h2><p>Personal project, October to November 2026</p></div>
@@ -101,6 +101,6 @@
     </div>
   </footer>
 <dialog id="lightbox" class="lightbox" aria-label="Image viewer"><div class="lb-inner"><img src="" alt=""><p class="lb-caption"></p></div><button type="button" class="lb-btn lb-close" aria-label="Close image viewer">&times;</button><button type="button" class="lb-btn lb-prev" aria-label="Previous image">&larr;</button><button type="button" class="lb-btn lb-next" aria-label="Next image">&rarr;</button></dialog>
-  <script src="../js/main.js?v=6"></script>
+  <script src="../js/main.js?v=7"></script>
 </body>
 </html>

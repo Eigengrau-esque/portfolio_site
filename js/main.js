@@ -47,6 +47,10 @@
     navToggle.addEventListener('click', function () {
       setNav(!navWrap.classList.contains('open'));
     });
+    var mobileNav = window.matchMedia('(max-width: 820px)');
+    if (typeof mobileNav.addEventListener === 'function') {
+      mobileNav.addEventListener('change', function () { setNav(false); });
+    }
     navWrap.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () { setNav(false); });
     });
