@@ -3,15 +3,32 @@ import type { Layer } from './site';
 export interface Credential {
   title: string;
   issuer: string;
-  date: string;
+  date?: string;
   note?: string;
   layer: Layer;
   skills: string[];
   verify?: string; // public verification URL decoded from the certificate's own QR code
-  kind: 'Certification' | 'Course completion' | 'Participation';
+  kind: 'Recognition' | 'Certification' | 'Course completion' | 'Participation';
 }
 
 export const credentials: Credential[] = [
+  {
+    title: 'First Place, Research Colloquium',
+    issuer: 'Southern Luzon State University, Lucban',
+    date: 'October 2026',
+    note: 'iLicense, presented with the capstone team',
+    layer: 1,
+    kind: 'Recognition',
+    skills: ['Presented the iLicense research and system to a panel', 'Team of three, led by Adrian as Lead Developer'],
+  },
+  {
+    title: 'Best Capstone Project',
+    issuer: 'Southern Luzon State University, Lucban',
+    note: 'iLicense, team capstone project',
+    layer: 1,
+    kind: 'Recognition',
+    skills: ['Capstone team of three; Adrian was Lead Developer'],
+  },
   {
     title: 'Computer Systems Servicing NC II',
     issuer: 'TESDA',

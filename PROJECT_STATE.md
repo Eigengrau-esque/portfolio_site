@@ -9,8 +9,8 @@ Done: concept (Interlock), design system, home page, two case studies, 404, SEO 
 Excluded on purpose: OpsProof and Parabola (owner: still in progress, will return when ready for showcase).
 
 Open items
-1. Confirm exact award wording. Only "Best Capstone Project" is used. "First Place, Research Colloquium" is unconfirmed and not published.
-2. Confirm teammates and faculty may appear in the two event photos.
+1. DONE (Dec 30): award confirmed as "1st Place Research Colloquium, SLSU Lucban, October 2026" plus "Best Capstone Project". Both are published.
+2. DONE (Dec 30): teammates and faculty may appear in the event photos (confirmed by Adrian).
 3. Previous creative pages (podcast, design, Party Vault samples) are not carried over. The old files are in git history on `main`.
 4. Résumé still has the old student framing. Separate phase.
 5. Firefox/WebKit and real-device testing.

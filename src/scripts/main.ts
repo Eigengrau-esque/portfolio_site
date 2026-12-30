@@ -39,6 +39,11 @@ if (inputs.length) {
     greys.forEach((g) => { g.style.transform = `translateX(${-toSoft * 90 + toInfra * 24}px)`; g.style.opacity = String(0.2 + 0.8 * (1 - toSoft)); });
     blues.forEach((g) => { g.style.transform = `translateX(${toInfra * 90 - toSoft * 24}px)`; g.style.opacity = String(0.2 + 0.8 * (1 - toInfra)); });
     minis.forEach((g) => { g.style.opacity = String(g.classList.contains('mk-grey') ? 0.35 + 0.65 * (1 - toSoft) : 0.35 + 0.65 * (1 - toInfra)); });
+    const portrait = document.querySelector<HTMLElement>('.hero');
+    if (portrait) {
+      portrait.style.setProperty('--tint', v < 0.5 ? '#7b8794' : '#0055ff');
+      portrait.style.setProperty('--tint-o', String(Math.abs(s) * (v < 0.5 ? 0.35 : 0.65)));
+    }
     weighted.forEach((el) => { el.style.opacity = String(0.45 + 0.55 * emphasis(parseFloat(el.dataset.a ?? '0.5'), v)); });
     inputs.forEach((i) => { i.value = String(v); i.setAttribute('aria-valuetext', label(v)); });
     states.forEach((el) => { el.textContent = v === 0.5 ? 'Drag the mark or this slider to weight the page. The [ and ] keys work too.' : `${label(v)}. The page below follows.`; });
@@ -92,6 +97,14 @@ if (heroEl && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matche
       heroEl.style.setProperty('--py', String(((e.clientY - r.top) / r.height - 0.5) * 2));
     });
   });
+  const portraitEl = heroEl.querySelector<HTMLElement>('.hero-portrait');
+  heroEl.addEventListener('pointermove', (e) => {
+    if (!portraitEl || e.pointerType !== 'mouse') return;
+    const r = portraitEl.getBoundingClientRect();
+    portraitEl.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    portraitEl.style.setProperty('--my', `${e.clientY - r.top}px`);
+  });
+  heroEl.addEventListener('pointerleave', () => { portraitEl?.style.setProperty('--mx', '-40%'); portraitEl?.style.setProperty('--my', '-40%'); });
   heroEl.addEventListener('pointerleave', () => { heroEl.style.setProperty('--px', '0'); heroEl.style.setProperty('--py', '0'); });
 }
 
@@ -112,6 +125,37 @@ if (logEl) {
     });
   });
   wide.addEventListener('change', () => { if (wide.matches && !tabs.some((x) => x.getAttribute('aria-expanded') === 'true')) show(tabs[0]); });
+}
+
+// Header: sliding indicator that follows hover and focus and rests on the current section
+const ind = document.querySelector<HTMLElement>('[data-nav-ind]');
+const navLinks = $<HTMLAnchorElement>('a', nav ?? document.body).filter((a) => a.closest('[data-nav]'));
+if (ind && nav && navLinks.length) {
+  let current: HTMLAnchorElement | null = null;
+  const place = (a: HTMLAnchorElement | null) => {
+    if (!a || getComputedStyle(nav).position === 'fixed') { ind.removeAttribute('data-on'); return; }
+    ind.style.width = `${a.offsetWidth}px`;
+    ind.style.transform = `translateX(${a.offsetLeft}px)`;
+    ind.style.top = `${a.offsetTop + a.offsetHeight - 2}px`;
+    ind.setAttribute('data-on', '');
+  };
+  navLinks.forEach((a) => {
+    a.addEventListener('pointerenter', () => place(a)); a.addEventListener('focus', () => place(a));
+  });
+  nav.addEventListener('pointerleave', () => place(current));
+  nav.addEventListener('focusout', () => place(current));
+  const ids = navLinks.map((a) => a.hash.slice(1)).filter(Boolean);
+  const secs = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  if (secs.length) {
+    const spy = new IntersectionObserver((list) => list.forEach((en) => {
+      if (!en.isIntersecting) return;
+      current = navLinks.find((a) => a.hash === `#${en.target.id}`) ?? null;
+      navLinks.forEach((a) => a === current ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+      place(current);
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach((x) => spy.observe(x));
+  }
+  addEventListener('resize', () => place(current));
 }
 
 // Reveal images once

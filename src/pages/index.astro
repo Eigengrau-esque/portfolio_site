@@ -27,8 +27,9 @@ const ilShots = [
     <div class="hero-art" data-mix-drag aria-hidden="true">
       <div class="hero-mark"><Mark animate /></div>
     </div>
-    <figure class="hero-portrait">
+    <figure class="hero-portrait" style={`--pmask:url(${base}img/portrait.webp)`}>
       <img src={`${base}img/portrait.webp`} width="720" height="654" alt="Portrait of Adrian Almacen in a dark suit and tie" fetchpriority="high" decoding="async" />
+      <img class="hero-portrait-color" src={`${base}img/portrait.webp`} width="720" height="654" alt="" aria-hidden="true" decoding="async" />
     </figure>
     <div class="wrap hero-body">
       <p class="hero-intro">{site.intro}</p>
@@ -56,7 +57,7 @@ const ilShots = [
       <article class="project project-smb" data-a={smb.layer} aria-labelledby="p-smb">
         <div>
           <Mark class="project-glyph" />
-          <h3 id="p-smb">{smb.title}</h3>
+          <h3 id="p-smb"><a class="title-link" href={`${base}work/${smb.slug}/`}>{smb.title}<span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
           <p class="project-meta">{smb.kind}. {smb.when}.</p>
           <p class="project-summary">{smb.summary}</p>
           <dl class="facts">{smb.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
@@ -77,7 +78,7 @@ const ilShots = [
         <div class="head">
           <div>
             <Mark class="project-glyph" />
-            <h3 id="p-il">{il.title}</h3>
+            <h3 id="p-il"><a class="title-link" href={`${base}work/${il.slug}/`}>{il.title}<span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
             <p class="project-meta">{il.kind}. {il.role}</p>
             <p class="project-summary">{il.summary}</p>
           </div>
@@ -143,7 +144,7 @@ const ilShots = [
           <div class="prose">
             <p>I&rsquo;m studying Information Technology at Southern Luzon State University in Lucban. My certifications cover PC servicing, networks and web fundamentals, and my projects are where I put them to work.</p>
             <p>I document as I go. The server lab keeps an incident journal with seven entries, some real problems and some practice tickets, from a virtual machine that would not accept pasted commands to a user denied access to a department folder. The onboarding script previews its changes unless told to go live. iLicense&rsquo;s engineering notes record its bugs too, including one traced by logging taps on a real phone instead of guessing.</p>
-            <p>iLicense was a team of three, and I led its development. It was recognized as Best Capstone Project at SLSU. In my spare time I read and write, and I like building software that turns out to be useful to someone.</p>
+            <p>iLicense was a team of three, and I led its development. It took First Place at the SLSU research colloquium in October 2026 and was recognized as Best Capstone Project. In my spare time I read and write, and I like building software that turns out to be useful to someone.</p>
           </div>
           <ul class="work-list" aria-label="Experience and leadership">
             {experience.map((e) => (
@@ -169,7 +170,7 @@ const ilShots = [
         {credentials.map((c) => (
           <details data-a={c.layer}>
             <summary><span class="cred-dot" aria-hidden="true"></span>
-              <span class="cred-main"><span class="cred-title">{c.title}</span><span class="cred-issuer">{c.issuer}</span><span class="cred-date">{c.date}</span></span>
+              <span class="cred-main"><span class="cred-title">{c.title}</span><span class="cred-issuer">{c.issuer}</span><span class="cred-date">{c.date ?? ''}</span></span>
             </summary>
             <div class="cred-body">
               <p class="cred-meta">{c.kind}{c.note ? `. ${c.note}.` : '.'}</p>
