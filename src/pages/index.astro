@@ -2,12 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Mark from '../components/Mark.astro';
 import Interlock from '../components/Interlock.astro';
-import Shard from '../components/Shard.astro';
 import { site } from '../data/site';
 import { projects } from '../data/projects';
 import { toolkit } from '../data/toolkit';
 import { credentials, experience } from '../data/credentials';
-import { breaks } from '../data/breaks';
 const base = import.meta.env.BASE_URL;
 const [smb, il] = projects;
 const panels = [
@@ -32,8 +30,20 @@ const ilShots = [
   <section class="hero" id="top" aria-labelledby="name">
     <div class="hero-art" data-mix-drag aria-hidden="true">
       <div class="hero-mark"><Mark animate /></div>
+      <p class="net-hint">Hover to trace the links. Click to send a ping.</p>
+      <canvas class="net" data-net aria-hidden="true" data-smb={`${base}work/smb-it-lab/`} data-il={`${base}work/ilicense/`}></canvas>
     </div>
-    <Shard />
+    <ul class="sr-only" aria-label="Projects and tools shown in the hero network">
+      <li><a href={`${base}work/smb-it-lab/`}>SMB IT Infrastructure Lab</a>: Windows Server, Active Directory, Group Policy, DNS, PowerShell, VirtualBox</li>
+      <li><a href={`${base}work/ilicense/`}>iLicense</a>: Unity 6, C#, Android, SQLite, Firebase, Blender</li>
+    </ul>
+    <figure class="hero-portrait" data-portrait style={`--pic:url(${base}img/portrait.webp)`}>
+      <div class="f-box">
+        <img src={`${base}img/portrait.webp`} width="720" height="654" alt="Portrait of Adrian Almacen in a dark suit and tie" fetchpriority="high" decoding="async" />
+        <i class="f-tint"></i>
+        <div class="f-color" aria-hidden="true"><i class="f-img f-img-color"></i></div>
+      </div>
+    </figure>
     <div class="wrap hero-body">
       <p class="hero-intro">{site.intro}</p>
       <div>
@@ -99,33 +109,6 @@ const ilShots = [
     </div>
   </section>
 
-  <section class="section" id="log" aria-labelledby="log-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="display" id="log-h">What broke, and how it got fixed</h2>
-        <p>Both projects keep a log of their own mistakes. These are ten entries from those logs, each with the cause, the fix and what I took from it. Practice tickets are marked as practice.</p>
-      </div>
-      <div class="breaks" data-breaks>
-        {breaks.map((b, i) => (
-          <div class="break">
-            <h3 class="break-h" data-a={b.layer}><button type="button" class="break-tab" id={`bt-${b.id}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`bp-${b.id}`}>
-              <span class="break-title">{b.title}</span><span class="break-where">{b.where}{b.practice ? ', practice ticket' : ''}</span>
-            </button></h3>
-            <div class="break-panel" id={`bp-${b.id}`} role="region" aria-labelledby={`bt-${b.id}`} hidden={i !== 0 ? true : undefined}>
-              <p class="break-panel-title">{b.title}</p>
-              <dl>
-                <div><dt>What happened</dt><dd>{b.symptom}</dd></div>
-                <div><dt>Why</dt><dd>{b.cause}</dd></div>
-                <div><dt>The fix</dt><dd>{b.fix}{b.code && <code class="break-code">{b.code}</code>}</dd></div>
-                <div><dt>What I took from it</dt><dd>{b.lesson}</dd></div>
-              </dl>
-              <a class="cta quiet" href={b.source} rel="noopener">See it in the repository <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="toolkit" aria-labelledby="toolkit-h">
     <div class="wrap">

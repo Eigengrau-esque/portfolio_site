@@ -17,9 +17,11 @@ Open items
 6. Decide hosting: GitHub Pages (works now) or Vercel (name availability not verified).
 7. About copy and the experience list are drafted from facts already stated by the owner. Owner to review.
 
-## Round 4 (Dec 30 to 31): glass, capsule nav, toolkit panels
-- Header is a floating glass capsule with a pointer-following rim light, a sliding pill for hover and current section, and an Infra / Both / Soft switch that replaces the old bottom dock.
-- Portrait sits in a fractured-glass frame (`src/components/Shard.astro`). Outline and cracks are original geometry. The face facet never moves; outer shards drift with the pointer and scatter on tap.
-- Hero name has a cursor spotlight; the role line changes with the Interlock setting.
-- Toolkit is three framed panels (Infrastructure, Across both, Software) with a tile per tool and a faint typographic glyph.
-- Known: mobile Lighthouse performance 98 (LCP 2.3 s); Firefox and Safari untested, and backdrop-filter is the likeliest place for differences.
+## Round 4 (Dec 30 to 31): live network hero, capsule nav, toolkit panels
+- Hero is a canvas network (`src/scripts/network.ts`): the portrait is the hub; nodes are real projects, tools and credentials, linked only where a real connection exists. Hover traces links near the cursor, a click sends a ping through the graph, clicking a project hub opens its case study. The Interlock dims the other side.
+- Header is a floating capsule with a pointer-following rim light, a sliding pill, and an Infra / Both / Soft switch (replaces the bottom dock).
+- Hero name has a cursor spotlight; the role line follows the Interlock setting. Scroll trace on the left edge (wide screens). Magnetic buttons.
+- Toolkit is three framed panels with a tile per tool.
+- The "What broke" section was cut at Adrian's request. Content is kept in `src/data/breaks.ts`.
+- Glass portrait idea was tried and dropped (not wanted as a literal copy of the reference style).
+- Known: Firefox and Safari untested. Mobile Lighthouse performance 99 (LCP 2.1 s).

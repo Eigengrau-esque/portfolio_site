@@ -41,6 +41,7 @@ if (inputs.length) {
     greys.forEach((g) => { g.style.transform = `translateX(${-toSoft * 90 + toInfra * 24}px)`; g.style.opacity = String(0.2 + 0.8 * (1 - toSoft)); });
     blues.forEach((g) => { g.style.transform = `translateX(${toInfra * 90 - toSoft * 24}px)`; g.style.opacity = String(0.2 + 0.8 * (1 - toInfra)); });
     minis.forEach((g) => { g.style.opacity = String(g.classList.contains('mk-grey') ? 0.35 + 0.65 * (1 - toSoft) : 0.35 + 0.65 * (1 - toInfra)); });
+    document.dispatchEvent(new CustomEvent('mix', { detail: v }));
     const portrait = document.querySelector<HTMLElement>('.hero');
     if (portrait) {
       portrait.style.setProperty('--tint', v < 0.5 ? '#7b8794' : '#0055ff');
@@ -53,7 +54,7 @@ if (inputs.length) {
       const txt = v < 0.25 ? 'IT infrastructure and Windows Server' : v > 0.75 ? 'Software, Unity and Android' : (roleEl.dataset.roleBoth ?? '');
       if (roleEl.textContent !== txt) { roleEl.textContent = txt; roleEl.classList.remove('role-in'); void roleEl.offsetWidth; if (!reduce) roleEl.classList.add('role-in'); }
     }
-    states.forEach((el) => { el.textContent = v === 0.5 ? 'Drag the mark or this slider to weight the page. The [ and ] keys work too.' : `${label(v)}. The page below follows.`; });
+    states.forEach((el) => { el.textContent = v === 0.5 ? 'Drag across the hero, move this slider, or use the Infra / Both / Soft switch. The [ and ] keys work too.' : `${label(v)}. The page below follows.`; });
     try { sessionStorage.setItem('mix', String(v)); } catch {}
   };
   apply(m);
@@ -115,25 +116,6 @@ if (heroEl && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matche
   heroEl.addEventListener('pointerleave', () => nameParts.forEach((n) => { n.style.removeProperty('--tx'); n.style.removeProperty('--ty'); }));
   heroEl.addEventListener('pointerleave', () => { portraitEl?.style.setProperty('--mx', '-40%'); portraitEl?.style.setProperty('--my', '-40%'); });
   heroEl.addEventListener('pointerleave', () => { heroEl.style.setProperty('--px', '0'); heroEl.style.setProperty('--py', '0'); });
-}
-
-// Breakage log: one entry open at a time. Side-by-side on wide screens, accordion on narrow ones.
-const logEl = document.querySelector<HTMLElement>('[data-breaks]');
-if (logEl) {
-  const tabs = $<HTMLButtonElement>('.break-tab', logEl);
-  const wide = matchMedia('(min-width: 960px)');
-  const show = (t: HTMLButtonElement | null) => tabs.forEach((x) => {
-    const on = x === t; x.setAttribute('aria-expanded', String(on));
-    const panel = document.getElementById(x.getAttribute('aria-controls') ?? ''); if (panel) panel.hidden = !on;
-  });
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(t.getAttribute('aria-expanded') === 'true' && !wide.matches ? null : t));
-    t.addEventListener('keydown', (e) => {
-      const next = e.key === 'ArrowDown' ? tabs[i + 1] : e.key === 'ArrowUp' ? tabs[i - 1] : e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : null;
-      if (next) { e.preventDefault(); next.focus(); if (wide.matches) show(next); }
-    });
-  });
-  wide.addEventListener('change', () => { if (wide.matches && !tabs.some((x) => x.getAttribute('aria-expanded') === 'true')) show(tabs[0]); });
 }
 
 // Header: sliding indicator that follows hover and focus and rests on the current section
@@ -228,20 +210,6 @@ if (sync) {
   render();
 }
 
-// Glass frame: assembles on load, scatters when knocked
-const shard = document.querySelector<HTMLElement>('[data-shard]');
-if (shard) {
-  requestAnimationFrame(() => requestAnimationFrame(() => shard.setAttribute('data-ready', '')));
-  const hit = shard.querySelector<HTMLButtonElement>('[data-shard-hit]');
-  let t = 0;
-  hit?.addEventListener('click', () => {
-    shard.setAttribute('data-hit', '');
-    if (reduce) return;
-    clearTimeout(t); shard.classList.add('is-burst');
-    t = window.setTimeout(() => shard.classList.remove('is-burst'), 260);
-  });
-}
-
 // Rim light: highlight on borders follows the pointer
 document.addEventListener('pointermove', (e) => {
   if (e.pointerType !== 'mouse') return;
@@ -256,3 +224,38 @@ document.addEventListener('pointerout', (e) => {
   const el = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-rim]');
   if (el && !el.contains(e.relatedTarget as Node | null)) { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); }
 });
+
+
+
+// Scroll trace: a thin line down the left edge that fills as you read and lights a node per section
+const trace = document.querySelector<HTMLElement>('[data-trace]');
+const traceIds = ['work', 'toolkit', 'background', 'credentials', 'contact'];
+const traceSecs = traceIds.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+if (trace && traceSecs.length === traceIds.length) {
+  const dots = traceIds.map(() => { const d = document.createElement('b'); trace.append(d); return d; });
+  const fill = trace.querySelector<HTMLElement>('.trace-fill')!;
+  const upd = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, scrollY / max) : 0;
+    fill.style.transform = `scaleY(${p})`;
+    traceSecs.forEach((sec, i) => {
+      dots[i].style.top = `${(sec.offsetTop / (max + innerHeight)) * 100}%`;
+      dots[i].toggleAttribute('data-on', scrollY + innerHeight * 0.5 >= sec.offsetTop);
+    });
+    trace.toggleAttribute('data-show', scrollY > innerHeight * 0.6);
+  };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+}
+
+// Magnetic buttons: they lean toward the pointer when it is close
+if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  $<HTMLElement>('.cap-cta, .cta').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.translate = `${((e.clientX - r.left) / r.width - 0.5) * 8}px ${((e.clientY - r.top) / r.height - 0.5) * 6}px`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.translate = ''; });
+  });
+}
+
+import './network';

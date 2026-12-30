@@ -1,3 +1,4 @@
+// Not shown on the site right now (section removed Dec 31). Kept for a possible case-study page.
 import type { Layer } from './site';
 
 // Entries are condensed from the public incident journal (SMB lab) and engineering notes (iLicense).

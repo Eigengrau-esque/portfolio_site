@@ -11,7 +11,7 @@ export const site = {
   description:
     'Adrian Almacen builds and documents small-business IT infrastructure and offline-first software. Windows Server, Active Directory, PowerShell, Unity and Firebase projects with real evidence.',
   intro:
-    'A small-business server lab driven by PowerShell. An offline-first Android learning game with an instructor dashboard. Different tools, same habit: write down what broke, why, and how it was fixed.',
+    'A small-business server lab driven by PowerShell. An offline-first Android learning game with an instructor dashboard. Two projects, documented as they were built.',
 };
 
 // Where this person works on the infrastructure <-> software axis.
