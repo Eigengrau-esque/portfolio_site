@@ -1,0 +1,55 @@
+/* Design tokens. Colours come from the AA monogram: steel grey (infrastructure) and signal blue (software). */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0f1114;
+  --surface: #15181c;
+  --surface-2: #1c2025;
+  --line: #2a2f36;
+  --line-strong: #3a414a;
+
+  /* Text. Contrast on --bg: text 15.9, text-2 8.9, text-3 5.6 */
+  --text: #eceef1;
+  --text-2: #b0b7c1;
+  --text-3: #8d95a1;
+
+  /* Brand layers */
+  --infra: #7b8794;        /* exact logo grey, graphics only */
+  --infra-text: #a3aebb;   /* readable on --bg (7.7) */
+  --soft: #0055ff;         /* exact logo blue, graphics only (3.4:1) */
+  --soft-text: #78a0ff;    /* readable on --bg (7.0) */
+
+  /* States */
+  --focus: #9db9ff;
+  --selection: #1d3b8f;
+  --ok: #7fd4a0;
+  --warn: #e6c36a;
+  --error: #ff8a8a;
+
+  /* Type */
+  --font-display: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Modular scale, 1.25 ratio, fluid */
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --step-0: clamp(1.06rem, 1rem + 0.25vw, 1.18rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.35rem + 1.2vw, 2.25rem);
+  --step-3: clamp(2.1rem, 1.6rem + 2.4vw, 3.5rem);
+  --step-hero: clamp(3.4rem, 1.4rem + 9.2vw, 9rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(5rem, 11vw, 9.5rem);
+  --measure: 62ch;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 720ms;
+  --stagger: 90ms;
+}

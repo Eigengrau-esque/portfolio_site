@@ -1,0 +1,173 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import Interlock from '../components/Interlock.astro';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+import { toolkit } from '../data/toolkit';
+import { credentials, experience } from '../data/credentials';
+const base = import.meta.env.BASE_URL;
+const [smb, il] = projects;
+const smbShots = [
+  { f: 'smb-05-group-policy', w: 1366, h: 643, alt: 'Group Policy Management showing the USR-Finance-Restrictions policy linked to the Finance OU', cap: 'The Finance user policy, linked to the Finance OU only.' },
+  { f: 'smb-01-ou-structure', w: 681, h: 634, alt: 'Active Directory Users and Computers showing the Company OU with Departments, Security Groups, Workstations, Servers and Disabled Users', cap: 'The Company OU and its department security groups.' },
+];
+const ilShots = [
+  ['il-05-overworld', 'Overworld with the objective tracker, money tracker and minimap', 'Overworld: the objective tracker points to the next step in the licensing process.'],
+  ['il-06-quiz', 'A quiz checkpoint with feedback', 'Quiz checkpoints give feedback and allow a retry.'],
+  ['il-08-medical-exam', 'Medical exam with a vision test', 'The medical exam includes Snellen and Ishihara-style tests.'],
+  ['il-10-car', 'Practical driving in a car with a mistake counter', 'Practical driving, with a mistake counter that follows the exam rules.'],
+  ['il-09-motorcycle', 'Practical driving on a motorcycle', 'Motorcycle practical driving.'],
+  ['il-11-license-issued', 'The Non-Professional Driver\u2019s License being issued', 'The end of the journey: a Non-Professional Driver\u2019s License.'],
+];
+---
+<Base>
+  <section class="hero" id="top" aria-labelledby="name">
+    <div class="hero-art" data-mix-drag aria-hidden="true">
+      <div class="hero-mark"><Mark animate /></div>
+    </div>
+    <figure class="hero-portrait">
+      <img src={`${base}img/portrait.webp`} width="720" height="654" alt="Portrait of Adrian Almacen in a dark suit and tie" fetchpriority="high" decoding="async" />
+    </figure>
+    <div class="wrap hero-body">
+      <p class="hero-intro">{site.intro}</p>
+      <div>
+        <h1 class="hero-name display" id="name"><span><i>Adrian</i></span><span><i>Almacen</i></span></h1>
+        <p class="hero-role">{site.role}, Lucban, Quezon</p>
+      </div>
+      <div class="links hero-links">
+          <a href={`mailto:${site.email}`}>Email</a>
+          <a href={site.github} rel="me noopener">GitHub</a>
+          <a href={site.linkedin} rel="me noopener">LinkedIn</a>
+          <a href={`${base}${site.resume}`} download>Résumé (PDF)</a>
+        </div>
+        <div class="hero-foot"><Interlock id="mix-hero" /></div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="work-h">Selected work</h2>
+        <p>Two projects, one on each side of the line. Each links to a case study with the problems that came up and how they were handled.</p>
+      </div>
+
+      <article class="project project-smb" data-a={smb.layer} aria-labelledby="p-smb">
+        <div>
+          <Mark class="project-glyph" />
+          <h3 id="p-smb">{smb.title}</h3>
+          <p class="project-meta">{smb.kind}. {smb.when}.</p>
+          <p class="project-summary">{smb.summary}</p>
+          <dl class="facts">{smb.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+          <ul class="chips" aria-label="Technologies">{smb.stack.map((s) => <li>{s}</li>)}</ul>
+          <div class="project-links">
+            <a class="cta" href={`${base}work/${smb.slug}/`}>Read the case study <span aria-hidden="true">&rarr;</span></a>
+            <a class="cta quiet" href={smb.links[0].href} rel="noopener">Source on GitHub</a>
+          </div>
+        </div>
+        <div class="smb-shots">
+          {smbShots.map((s) => (
+            <figure class="shot reveal"><div class="media"><img src={`${base}img/${s.f}.webp`} width={s.w} height={s.h} alt={s.alt} loading="lazy" decoding="async" /></div><figcaption>{s.cap}</figcaption></figure>
+          ))}
+        </div>
+      </article>
+
+      <article class="project project-il" data-a={il.layer} aria-labelledby="p-il">
+        <div class="head">
+          <div>
+            <Mark class="project-glyph" />
+            <h3 id="p-il">{il.title}</h3>
+            <p class="project-meta">{il.kind}. {il.role}</p>
+            <p class="project-summary">{il.summary}</p>
+          </div>
+          <dl class="facts">{il.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+        </div>
+        <div class="strip" tabindex="0" role="group" aria-label="iLicense screenshots, scroll horizontally">
+          {ilShots.map(([f, alt, cap]) => <figure><img src={`${base}img/${f}.webp`} width="1600" height="720" alt={alt} loading="lazy" decoding="async" /><figcaption>{cap}</figcaption></figure>)}
+        </div>
+        <div class="project-links">
+          <a class="cta" href={`${base}work/${il.slug}/`}>Read the case study <span aria-hidden="true">&rarr;</span></a>
+          <a class="cta quiet" href={il.links[0].href} rel="noopener">Showcase repository</a>
+          <a class="cta quiet" href={il.links[1].href} rel="noopener">Trailer</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="toolkit" aria-labelledby="toolkit-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="toolkit-h">Toolkit, with receipts</h2>
+        <p>Nothing here is listed without a place where it was used. Grey marks infrastructure work, blue marks software, split marks both. Move the control and the list follows.</p>
+      </div>
+      <ul class="register">
+        {toolkit.map((t) => <li class="tool" data-a={t.layer}><h3>{t.name}</h3><p>{t.evidence}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="background" aria-labelledby="bg-h">
+    <div class="wrap">
+      <div class="section-head"><h2 class="display" id="bg-h">Background</h2></div>
+      <div class="about">
+        <div>
+          <div class="prose">
+            <p>I&rsquo;m studying Information Technology at Southern Luzon State University in Lucban. My certifications cover PC servicing, networks and web fundamentals, and my projects are where I put them to work.</p>
+            <p>I document as I go. The server lab keeps an incident journal with seven entries, some real problems and some practice tickets, from a virtual machine that would not accept pasted commands to a user denied access to a department folder. The onboarding script previews its changes unless told to go live. iLicense&rsquo;s engineering notes record its bugs too, including one traced by logging taps on a real phone instead of guessing.</p>
+            <p>iLicense was a team of three, and I led its development. It was recognized as Best Capstone Project at SLSU. In my spare time I read and write, and I like building software that turns out to be useful to someone.</p>
+          </div>
+          <ul class="work-list" aria-label="Experience and leadership">
+            {experience.map((e) => (
+              <li><span class="when">{e.when}</span><div><p class="role">{e.role}</p><p class="org">{e.org}</p><p class="detail">{e.detail}</p></div></li>
+            ))}
+          </ul>
+        </div>
+        <div class="about-photos">
+          <figure class="photo reveal"><div class="media"><img src={`${base}img/colloquium-room.webp`} width="1800" height="1013" alt="The iLicense team presenting at the research colloquium, with a slide titled Introduction on the projector" loading="lazy" decoding="async" /></div><figcaption>Presenting iLicense at the research colloquium.</figcaption></figure>
+          <figure class="photo offset reveal"><div class="media"><img src={`${base}img/award.webp`} width="1600" height="1067" alt="The iLicense team and faculty holding a ceremonial check at the awarding ceremony" loading="lazy" decoding="async" /></div><figcaption>The iLicense team with faculty at the awarding.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="credentials" aria-labelledby="cred-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="cred-h">Credentials</h2>
+        <p>What each one covers, who issued it, and where it can be checked. Cisco Networking Academy badges link to their public verification pages.</p>
+      </div>
+      <div class="ledger">
+        {credentials.map((c) => (
+          <details data-a={c.layer}>
+            <summary><span class="cred-dot" aria-hidden="true"></span>
+              <span class="cred-main"><span class="cred-title">{c.title}</span><span class="cred-issuer">{c.issuer}</span><span class="cred-date">{c.date}</span></span>
+            </summary>
+            <div class="cred-body">
+              <p class="cred-meta">{c.kind}{c.note ? `. ${c.note}.` : '.'}</p>
+              <ul>{c.skills.map((s) => <li>{s}</li>)}</ul>
+              {c.verify && <p><a href={c.verify} rel="noopener">Verify this credential on Credly</a></p>}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 class="display" id="contact-h">Have a server, a script or an app that needs someone to sort it out?</h2>
+      <div class="contact-line">
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        <button class="copy" type="button" data-copy={site.email}>Copy address</button>
+        <span class="sr-only" role="status" aria-live="polite" data-copy-live></span>
+      </div>
+      <div class="links">
+        <a href={site.linkedin} rel="me noopener">LinkedIn</a>
+        <a href={site.github} rel="me noopener">GitHub</a>
+        <a href={`${base}${site.resume}`} download>Résumé (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="dock" data-dock role="group" aria-label="Weight the page toward infrastructure or software"><Interlock id="mix-dock" compact /></div>
+</Base>

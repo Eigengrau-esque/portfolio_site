@@ -1,0 +1,78 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseHero from '../../components/CaseHero.astro';
+import { projects } from '../../data/projects';
+const base = import.meta.env.BASE_URL;
+const p = projects[1];
+const shots = [
+  ['il-02-main-menu', 'The iLicense main menu', 'Main menu.'],
+  ['il-04-npc-interaction', 'A character giving the player guidance in dialogue', 'Story guidance through character dialogue.'],
+  ['il-07-interactive-module', 'An interactive learning module', 'An interactive lesson module.'],
+  ['il-03-auth-panel', 'Login and signup panel', 'Account login and signup.'],
+];
+const highlights = [
+  ['A central quest state machine', 'QuestManager evaluates a non-linear checklist against saved player flags and drives the objective text, minimap marker and path line from one RefreshQuest() call. It replaced scattered per-scene objective calls that had caused regressions.'],
+  ['Taps that never arrived', 'Some buttons ignored taps. A temporary script that logged every object under each click over adb logcat on a real device found an invisible dialogue object still blocking raycasts. The fix was one flag, found by measuring instead of guessing.'],
+  ['A touch bug that only existed on the phone', 'The standalone input module did not fire drag events on the test device, so sliders and scroll views use a small touch layer that compiles only for Android and iOS.'],
+  ['State leaking between accounts', 'Static fields and stale saved values carried one player\u2019s data into the next. All in-memory state is now reset before every account is bound.'],
+];
+const status = [
+  ['Student Permit path: documents, LTMS, theoretical course, medical, permit', 'Built'],
+  ['Study Hub, Practical Driving Course, maturity cutscene', 'Built'],
+  ['Non-Professional License: written exam, practical exam, issuance', 'Built'],
+  ['Instructor web dashboard and cloud sync', 'Built'],
+  ['Pilot testing at SLSU Lucban', 'Part of the study'],
+];
+---
+<Base title="iLicense | Adrian Almacen" description="iLicense is an offline-first Android learning game that follows the Philippine driver\u2019s license process. A university capstone built by a team of three, led by Adrian Almacen." path="work/ilicense/">
+  <CaseHero layer={1} title="iLicense" lede={p.summary} facts={[
+    { label: 'My role', value: 'Lead Developer, team of three' }, { label: 'Context', value: 'Capstone, SLSU Lucban' }, { label: 'Recognition', value: 'Best Capstone Project' }, { label: 'Availability', value: 'Not publicly distributed' },
+  ]} />
+  <div class="wrap case-body">
+    <section class="case-block"><h2>The problem</h2>
+      <div class="prose"><p>Getting a license in the Philippines follows a fixed sequence: a Student Permit first, then a Non-Professional Driver&rsquo;s License. Most preparation still comes from lectures, scattered PDF reviewers and static material. Those help learners memorize rules, but they rarely let learners practice the process itself, and many learners have unreliable internet.</p>
+      <p>iLicense turns the process into something playable. Players collect real documents, register on a simulated LTMS portal, take the theoretical course, pass a medical exam, apply for a permit, train, and sit the written and practical exams, in the same order as the real process.</p>
+      <p>It is a supplementary learning tool. It is not an official LTO platform and does not replace the official courses or examinations.</p></div></section>
+
+    <section class="case-block"><h2>My part</h2>
+      <div class="prose"><p>I was Lead Developer on a team of three at Southern Luzon State University, College of Industrial Technology, for a client in the BindTech Automotive Technology program. The licensing content is based on public Land Transportation Office materials and was verified by the program&rsquo;s professor.</p>
+      <p>The notes below are taken from the project&rsquo;s public engineering documentation: the quest and hint systems, input handling on a real device, and persistence between accounts.</p></div></section>
+
+    <section class="case-block"><h2>How the data moves</h2>
+      <div>
+        <div class="prose"><p>The game always reads and writes a local SQLite database, so it works with no connection. When a connection exists, per-player progress and gameplay data are queued on the device and pushed to Firebase, where an instructor dashboard shows student progress. Each player can only write their own records. The dashboard is limited to authorized instructor accounts and is not a public demo.</p></div>
+        <div class="sync" data-sync style="margin-top:1.8rem">
+          <div class="sync-flow">
+            <div class="node" data-node-device>Game on the phone<small>SQLite, always on</small></div>
+            <div class="pipe" data-pipe-cloud aria-hidden="true"></div>
+            <div class="node" data-node-cloud>Firebase<small>per-student records</small></div>
+            <div class="pipe" aria-hidden="true"></div>
+            <div class="node" data-node-dash>Instructor dashboard<small>web</small></div>
+          </div>
+          <div class="sync-queue" data-sync-queue aria-label="Records waiting to sync"></div>
+          <div class="sync-controls">
+            <button type="button" data-sync-add>Finish a lesson</button>
+            <button type="button" data-sync-toggle aria-pressed="false">Connection: online</button>
+          </div>
+          <p class="sync-log" role="status" aria-live="polite" data-sync-log>This is an illustration of the sync design, not live data. Try finishing a lesson while offline.</p>
+        </div>
+      </div></section>
+
+    <section class="case-block"><h2>Engineering notes</h2>
+      <ul class="stack-list">{highlights.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ul></section>
+
+    <section class="case-block"><h2>Screens</h2>
+      <div class="gallery two">{shots.map(([f, alt, cap]) => <figure class="shot"><img src={`${base}img/${f}.webp`} width="1600" height="720" alt={alt} loading="lazy" decoding="async" /><figcaption>{cap}</figcaption></figure>)}</div></section>
+
+    <section class="case-block"><h2>Status</h2>
+      <div>
+        <table class="table"><tbody>{status.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
+        <div class="prose" style="margin-top:1.6rem"><p>The project is being turned over to the university, so the game is not distributed publicly. It was installed directly on Android 8.0+ devices for the pilot. The full Unity project is not published because it contains licensed third-party assets, so the public repository documents the design, architecture and selected scripts.</p></div>
+      </div></section>
+
+    <section class="case-block"><h2>Stack and links</h2>
+      <div><ul class="chips" style="margin-top:0">{p.stack.map((s) => <li>{s}</li>)}<li>Yarn Spinner</li><li>Cinemachine</li><li>Blender</li></ul>
+      <div class="project-links"><a class="cta" href={p.links[0].href} rel="noopener">Showcase repository <span aria-hidden="true">&rarr;</span></a><a class="cta quiet" href={p.links[1].href} rel="noopener">Watch the trailer</a></div></div></section>
+  </div>
+  <div class="wrap next"><a href={`${base}work/smb-it-lab/`}>Next: SMB IT Infrastructure Lab <span aria-hidden="true">&rarr;</span></a></div>
+</Base>

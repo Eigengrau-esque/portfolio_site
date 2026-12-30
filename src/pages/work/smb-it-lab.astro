@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import CaseHero from '../../components/CaseHero.astro';
+import { projects } from '../../data/projects';
+const base = import.meta.env.BASE_URL;
+const p = projects[0];
+const shots = [
+  ['smb-01-ou-structure', 681, 634, 'Active Directory Users and Computers showing the Company OU and its department security groups', 'Organizational Units, with the four department security groups on the right.'],
+  ['smb-02-users-by-department', 681, 634, 'PowerShell output counting users in each department', 'Users per department, counted with PowerShell.'],
+  ['smb-03-offboarded-user', 681, 634, 'An offboarded account shown as disabled in the Disabled Users OU', 'An offboarded account: disabled and moved to the Disabled Users OU.'],
+  ['smb-04-share-permissions', 681, 634, 'Folder permissions on the Finance share', 'Finance share permissions, limited to SYSTEM, Administrators and the Finance group.'],
+];
+const incidents = [
+  ['INC-001', 'Could not paste commands into the server VM'],
+  ['INC-002', 'Script \u201Cnot recognized\u201D when run'],
+  ['INC-003', 'Offboarding date was one day behind'],
+  ['INC-004', 'Unexpected empty OU found in Group Policy Management'],
+  ['INC-005', 'User gets Access Denied on department folder (simulated)'],
+  ['INC-006', 'New hire needs an account (simulated ticket)'],
+  ['INC-007', 'User forgot password (simulated ticket)'],
+];
+---
+<Base title="SMB IT Infrastructure Lab | Adrian Almacen" description="A Windows Server 2022 lab for a fictional 20-person company: Active Directory, DNS, Group Policy, PowerShell onboarding and offboarding, and a seven-entry incident journal." path="work/smb-it-lab/">
+  <CaseHero layer={0} title="SMB IT Infrastructure Lab" lede={p.summary} facts={[
+    { label: 'Type', value: 'Personal project' }, { label: 'When', value: p.when }, { label: 'Status', value: 'Complete, runs in a virtual machine' }, { label: 'Data', value: 'Fictional employees only' },
+  ]} />
+  <div class="wrap case-body">
+    <section class="case-block"><h2>What it simulates</h2>
+      <div class="prose"><p>A company of about 20 people in four departments: Administration, Finance, HR and IT. One Windows Server is the domain controller, DNS server and file server. The aim is the daily work of an IT support or junior systems administrator: create accounts, limit access by department, retire accounts safely, and keep a record of what went wrong.</p>
+      <p>Nothing here is production. It is a lab, built to practice and to leave evidence of the practice.</p></div></section>
+
+    <section class="case-block"><h2>What is built</h2>
+      <ul class="stack-list">
+        <li><h3>Domain and structure</h3><p>A domain controller named SRV-DC01 running Active Directory and DNS for the domain corp.test, with an OU structure for the four departments, a Disabled Users OU, and one global security group per department.</p></li>
+        <li><h3>File shares</h3><p>Department folders whose permissions are controlled by security groups instead of individual users. The Finance share allows only SYSTEM, Administrators and the Finance group.</p></li>
+        <li><h3>Group Policy</h3><p>Two policies: a user policy for Finance restrictions, and a computer policy for workstations that sets a login banner.</p></li>
+        <li><h3>Automation</h3><p>Two PowerShell scripts. Onboarding reads a CSV, checks each row, creates the user in the right OU and group, and skips anyone who already exists. It previews by default and only changes the directory with the <span class="data">-Live</span> switch. Offboarding disables the account, removes department groups, records the date and reason, and moves it to Disabled Users. It refuses protected accounts and skips accounts already disabled. Neither script stores passwords.</p></li>
+      </ul></section>
+
+    <section class="case-block"><h2>Environment and decisions</h2>
+      <div>
+        <table class="table"><tbody>
+          <tr><th scope="row">Virtualization</th><td>Oracle VirtualBox on Windows 11</td></tr>
+          <tr><th scope="row">Server</th><td>Windows Server 2022 Evaluation, 3 GB RAM, 2 vCPUs, hostname SRV-DC01</td></tr>
+          <tr><th scope="row">Domain</th><td>corp.test (NetBIOS name CORP)</td></tr>
+          <tr><th scope="row">Network</th><td>Adapter 1 on NAT for internet access. Adapter 2 on an internal network, LAB-INT (192.168.10.0/24), for future lab machines.</td></tr>
+        </tbody></table>
+        <div class="prose" style="margin-top:1.6rem"><p>The host has 8 GB of RAM, so only one virtual machine runs at a time and services were added only as the hardware allowed. The internal adapter has a static address and deliberately no default gateway, so internet traffic uses only the NAT adapter. The everyday laptop is not joined to the lab domain, which keeps all testing inside the lab. No passwords, ISO files, virtual disks or product keys are stored in the repository.</p></div>
+      </div></section>
+
+    <section class="case-block"><h2>Incident journal</h2>
+      <div>
+        <div class="prose"><p>Real problems and practice help-desk tickets are written up in the same format: what happened, why, and the fix.</p></div>
+        <table class="table" style="margin-top:1.4rem"><tbody>{incidents.map(([id, t]) => <tr><th scope="row" class="data">{id}</th><td>{t}</td></tr>)}</tbody></table>
+      </div></section>
+
+    <section class="case-block"><h2>Evidence</h2>
+      <div class="gallery two">
+        <figure class="shot wide"><img src={`${base}img/smb-05-group-policy.webp`} width="1366" height="643" alt="Group Policy Management showing the USR-Finance-Restrictions policy linked to the Finance OU" loading="lazy" decoding="async" /><figcaption>Group Policy Management: the Finance policy, linked to the Finance OU.</figcaption></figure>
+        {shots.map(([f, w, h, alt, cap]) => <figure class="shot"><img src={`${base}img/${f}.webp`} width={w} height={h} alt={alt} loading="lazy" decoding="async" /><figcaption>{cap}</figcaption></figure>)}
+      </div></section>
+
+    <section class="case-block"><h2>Stack and source</h2>
+      <div><ul class="chips" style="margin-top:0">{p.stack.map((s) => <li>{s}</li>)}</ul>
+      <div class="project-links"><a class="cta" href={p.links[0].href} rel="noopener">Read the source and documentation on GitHub <span aria-hidden="true">&rarr;</span></a></div></div></section>
+  </div>
+  <div class="wrap next"><a href={`${base}work/ilicense/`}>Next: iLicense <span aria-hidden="true">&rarr;</span></a></div>
+</Base>

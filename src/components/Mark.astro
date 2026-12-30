@@ -1,0 +1,13 @@
+---
+// The AA monogram as two independent layers so they can respond to the Interlock control.
+// Polygons were traced from the original logo and checked against it (IoU 0.99).
+interface Props { class?: string; animate?: boolean; title?: string; 'data-layer'?: number }
+const { class: cls = '', animate = false, title, 'data-layer': layer } = Astro.props;
+const G = '365,212 461,212 754,811 656,811 413,313 270,605 350,605 306,694 226,694 170,811 72,811';
+const B1 = '453,435 269,811 367,811 424,694 578,694 536,605 467,605 501,533';
+const B2 = '561,212 521,293 570,393 609,313 753,605 673,605 716,694 797,694 853,811 951,811 659,212';
+---
+<svg class={cls} data-layer={layer} viewBox="60 200 900 625" xmlns="http://www.w3.org/2000/svg" role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : 'true'} focusable="false">
+  <g class={animate ? 'mk-grey-in' : undefined}><g class="mk-grey"><polygon fill="#7b8794" points={G} /></g></g>
+  <g class={animate ? 'mk-blue-in' : undefined}><g class="mk-blue"><polygon fill="#0055ff" points={B1} /><polygon fill="#0055ff" points={B2} /></g></g>
+</svg>

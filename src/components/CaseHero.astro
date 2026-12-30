@@ -1,0 +1,15 @@
+---
+import Mark from './Mark.astro';
+interface Props { title: string; lede: string; layer: 0 | 1; facts: { label: string; value: string }[] }
+const { title, lede, facts, layer } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<section class="case-hero">
+  <div class="case-art" aria-hidden="true"><Mark class="case-mark" data-layer={layer} /></div>
+  <div class="wrap">
+    <a class="crumb" href={`${base}#work`}>&larr; Selected work</a>
+    <h1 class="display">{title}</h1>
+    <p class="lede">{lede}</p>
+    <dl class="case-facts">{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+  </div>
+</section>
