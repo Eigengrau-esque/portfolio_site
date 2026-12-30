@@ -27,6 +27,8 @@ if (inputs.length) {
   const blues = $<SVGGElement>('.hero-mark .mk-blue');
   const minis = $<SVGGElement>('.mini .mk-grey, .mini .mk-blue');
   const states = $('[data-mix-state]');
+  const setBtns = $<HTMLButtonElement>('[data-mix-set]');
+  const roleEl = document.querySelector<HTMLElement>('[data-role]');
   const emphasis = (a: number, m: number) => 1 - Math.max(0, Math.abs(m - a) - 0.5) * 2;
   let m = 0.5;
   try { const saved = sessionStorage.getItem('mix'); if (saved !== null) m = Math.min(1, Math.max(0, +saved)); } catch {}
@@ -46,11 +48,17 @@ if (inputs.length) {
     }
     weighted.forEach((el) => { el.style.opacity = String(0.45 + 0.55 * emphasis(parseFloat(el.dataset.a ?? '0.5'), v)); });
     inputs.forEach((i) => { i.value = String(v); i.setAttribute('aria-valuetext', label(v)); });
+    setBtns.forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(+(b.dataset.mixSet ?? '0.5') - v) < 0.13)));
+    if (roleEl) {
+      const txt = v < 0.25 ? 'IT infrastructure and Windows Server' : v > 0.75 ? 'Software, Unity and Android' : (roleEl.dataset.roleBoth ?? '');
+      if (roleEl.textContent !== txt) { roleEl.textContent = txt; roleEl.classList.remove('role-in'); void roleEl.offsetWidth; if (!reduce) roleEl.classList.add('role-in'); }
+    }
     states.forEach((el) => { el.textContent = v === 0.5 ? 'Drag the mark or this slider to weight the page. The [ and ] keys work too.' : `${label(v)}. The page below follows.`; });
     try { sessionStorage.setItem('mix', String(v)); } catch {}
   };
   apply(m);
   inputs.forEach((i) => i.addEventListener('input', () => apply(+i.value)));
+  setBtns.forEach((b) => b.addEventListener('click', () => apply(+(b.dataset.mixSet ?? '0.5'))));
 
   // Drag the monogram itself
   const art = document.querySelector<HTMLElement>('[data-mix-drag]');
@@ -77,11 +85,6 @@ if (inputs.length) {
     if (e.key === ']') apply(Math.min(1, Math.round((m + 0.25) * 4) / 4));
   });
 
-  // Dock appears once the hero control has scrolled away
-  const dock = document.querySelector<HTMLElement>('[data-dock]');
-  const hero = document.querySelector('.hero');
-  if (dock) { let last = scrollY; addEventListener('scroll', () => { const y = scrollY; if (y > last + 6) dock.setAttribute('data-away', ''); else if (y < last - 6) dock.removeAttribute('data-away'); last = y; }, { passive: true }); }
-  if (dock && hero) new IntersectionObserver(([en]) => dock.toggleAttribute('data-show', !en.isIntersecting), { threshold: 0.05 }).observe(hero);
 }
 
 // Pointer depth in the hero (mouse only, never with reduced motion)
@@ -104,6 +107,12 @@ if (heroEl && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matche
     portraitEl.style.setProperty('--mx', `${e.clientX - r.left}px`);
     portraitEl.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
+  const nameParts = $<HTMLElement>('.hero-name i', heroEl);
+  heroEl.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    nameParts.forEach((n) => { const r = n.getBoundingClientRect(); n.style.setProperty('--tx', `${e.clientX - r.left}px`); n.style.setProperty('--ty', `${e.clientY - r.top}px`); });
+  });
+  heroEl.addEventListener('pointerleave', () => nameParts.forEach((n) => { n.style.removeProperty('--tx'); n.style.removeProperty('--ty'); }));
   heroEl.addEventListener('pointerleave', () => { portraitEl?.style.setProperty('--mx', '-40%'); portraitEl?.style.setProperty('--my', '-40%'); });
   heroEl.addEventListener('pointerleave', () => { heroEl.style.setProperty('--px', '0'); heroEl.style.setProperty('--py', '0'); });
 }
@@ -135,8 +144,9 @@ if (ind && nav && navLinks.length) {
   const place = (a: HTMLAnchorElement | null) => {
     if (!a || getComputedStyle(nav).position === 'fixed') { ind.removeAttribute('data-on'); return; }
     ind.style.width = `${a.offsetWidth}px`;
+    ind.style.height = `${a.offsetHeight}px`;
     ind.style.transform = `translateX(${a.offsetLeft}px)`;
-    ind.style.top = `${a.offsetTop + a.offsetHeight - 2}px`;
+    ind.style.top = `${a.offsetTop}px`;
     ind.setAttribute('data-on', '');
   };
   navLinks.forEach((a) => {
@@ -217,3 +227,32 @@ if (sync) {
   });
   render();
 }
+
+// Glass frame: assembles on load, scatters when knocked
+const shard = document.querySelector<HTMLElement>('[data-shard]');
+if (shard) {
+  requestAnimationFrame(() => requestAnimationFrame(() => shard.setAttribute('data-ready', '')));
+  const hit = shard.querySelector<HTMLButtonElement>('[data-shard-hit]');
+  let t = 0;
+  hit?.addEventListener('click', () => {
+    shard.setAttribute('data-hit', '');
+    if (reduce) return;
+    clearTimeout(t); shard.classList.add('is-burst');
+    t = window.setTimeout(() => shard.classList.remove('is-burst'), 260);
+  });
+}
+
+// Rim light: highlight on borders follows the pointer
+document.addEventListener('pointermove', (e) => {
+  if (e.pointerType !== 'mouse') return;
+  const el = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-rim]');
+  if (!el) return;
+  // The tile and its panel each get their own highlight
+  for (let n: HTMLElement | null = el; n; n = n.parentElement?.closest<HTMLElement>('[data-rim]') ?? null) {
+    const r = n.getBoundingClientRect(); n.style.setProperty('--rx', `${e.clientX - r.left}px`); n.style.setProperty('--ry', `${e.clientY - r.top}px`);
+  }
+}, { passive: true });
+document.addEventListener('pointerout', (e) => {
+  const el = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('[data-rim]');
+  if (el && !el.contains(e.relatedTarget as Node | null)) { el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); }
+});

@@ -16,3 +16,10 @@ Open items
 5. Firefox/WebKit and real-device testing.
 6. Decide hosting: GitHub Pages (works now) or Vercel (name availability not verified).
 7. About copy and the experience list are drafted from facts already stated by the owner. Owner to review.
+
+## Round 4 (Dec 30 to 31): glass, capsule nav, toolkit panels
+- Header is a floating glass capsule with a pointer-following rim light, a sliding pill for hover and current section, and an Infra / Both / Soft switch that replaces the old bottom dock.
+- Portrait sits in a fractured-glass frame (`src/components/Shard.astro`). Outline and cracks are original geometry. The face facet never moves; outer shards drift with the pointer and scatter on tap.
+- Hero name has a cursor spotlight; the role line changes with the Interlock setting.
+- Toolkit is three framed panels (Infrastructure, Across both, Software) with a tile per tool and a faint typographic glyph.
+- Known: mobile Lighthouse performance 98 (LCP 2.3 s); Firefox and Safari untested, and backdrop-filter is the likeliest place for differences.

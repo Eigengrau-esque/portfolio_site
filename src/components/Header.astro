@@ -7,16 +7,27 @@ const links = [
 ];
 ---
 <header class="site-header" data-header>
-  <div class="wrap">
+  <div class="cap" data-rim>
     <a class="brand" href={base} aria-label="Adrian Almacen, home">
       <Mark class="mini" />
       <span>Adrian Almacen</span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
     <nav class="nav" id="site-nav" aria-label="Primary" data-nav>
       <span class="nav-ind" aria-hidden="true" data-nav-ind></span>
       {links.map(([label, id]) => <a href={`${base}#${id}`}>{label}</a>)}
-      <a href={`${base}${site.resume}`} download>Résumé</a>
+      <a class="nav-resume" href={`${base}${site.resume}`} download>Résumé</a>
+      <div class="weigh weigh-m" role="group" aria-label="Weight the page toward infrastructure or software (menu)">
+        <button type="button" data-mix-set="0" aria-pressed="false">Infra</button>
+        <button type="button" data-mix-set="0.5" aria-pressed="true">Both</button>
+        <button type="button" data-mix-set="1" aria-pressed="false">Soft</button>
+      </div>
     </nav>
+    <div class="weigh" role="group" aria-label="Weight the page toward infrastructure or software">
+      <button type="button" data-mix-set="0" aria-pressed="false" title="Infrastructure first">Infra</button>
+      <button type="button" data-mix-set="0.5" aria-pressed="true" title="Both layers equally">Both</button>
+      <button type="button" data-mix-set="1" aria-pressed="false" title="Software first">Soft</button>
+    </div>
+    <a class="cap-cta" href={`${base}${site.resume}`} download>Résumé</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu>Menu</button>
   </div>
 </header>
