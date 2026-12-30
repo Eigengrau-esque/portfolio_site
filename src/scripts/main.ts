@@ -39,9 +39,9 @@ if (inputs.length) {
     greys.forEach((g) => { g.style.transform = `translateX(${-toSoft * 90 + toInfra * 24}px)`; g.style.opacity = String(0.2 + 0.8 * (1 - toSoft)); });
     blues.forEach((g) => { g.style.transform = `translateX(${toInfra * 90 - toSoft * 24}px)`; g.style.opacity = String(0.2 + 0.8 * (1 - toInfra)); });
     minis.forEach((g) => { g.style.opacity = String(g.classList.contains('mk-grey') ? 0.35 + 0.65 * (1 - toSoft) : 0.35 + 0.65 * (1 - toInfra)); });
-    weighted.forEach((el) => { el.style.opacity = String(0.34 + 0.66 * emphasis(parseFloat(el.dataset.a ?? '0.5'), v)); });
+    weighted.forEach((el) => { el.style.opacity = String(0.45 + 0.55 * emphasis(parseFloat(el.dataset.a ?? '0.5'), v)); });
     inputs.forEach((i) => { i.value = String(v); i.setAttribute('aria-valuetext', label(v)); });
-    states.forEach((el) => { el.textContent = v === 0.5 ? 'Drag the mark or this slider to weight the page.' : `${label(v)}. The page below follows.`; });
+    states.forEach((el) => { el.textContent = v === 0.5 ? 'Drag the mark or this slider to weight the page. The [ and ] keys work too.' : `${label(v)}. The page below follows.`; });
     try { sessionStorage.setItem('mix', String(v)); } catch {}
   };
   apply(m);
@@ -65,10 +65,53 @@ if (inputs.length) {
     hero.addEventListener('pointerup', end); hero.addEventListener('pointercancel', end);
   }
 
+  // Keyboard shortcuts: [ and ] weight the page
+  addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest?.('input,textarea,select,[contenteditable]')) return;
+    if (e.key === '[') apply(Math.max(0, Math.round((m - 0.25) * 4) / 4));
+    if (e.key === ']') apply(Math.min(1, Math.round((m + 0.25) * 4) / 4));
+  });
+
   // Dock appears once the hero control has scrolled away
   const dock = document.querySelector<HTMLElement>('[data-dock]');
   const hero = document.querySelector('.hero');
+  if (dock) { let last = scrollY; addEventListener('scroll', () => { const y = scrollY; if (y > last + 6) dock.setAttribute('data-away', ''); else if (y < last - 6) dock.removeAttribute('data-away'); last = y; }, { passive: true }); }
   if (dock && hero) new IntersectionObserver(([en]) => dock.toggleAttribute('data-show', !en.isIntersecting), { threshold: 0.05 }).observe(hero);
+}
+
+// Pointer depth in the hero (mouse only, never with reduced motion)
+const heroEl = document.querySelector<HTMLElement>('.hero');
+if (heroEl && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  let raf = 0;
+  heroEl.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      const r = heroEl.getBoundingClientRect();
+      heroEl.style.setProperty('--px', String(((e.clientX - r.left) / r.width - 0.5) * 2));
+      heroEl.style.setProperty('--py', String(((e.clientY - r.top) / r.height - 0.5) * 2));
+    });
+  });
+  heroEl.addEventListener('pointerleave', () => { heroEl.style.setProperty('--px', '0'); heroEl.style.setProperty('--py', '0'); });
+}
+
+// Breakage log: one entry open at a time. Side-by-side on wide screens, accordion on narrow ones.
+const logEl = document.querySelector<HTMLElement>('[data-breaks]');
+if (logEl) {
+  const tabs = $<HTMLButtonElement>('.break-tab', logEl);
+  const wide = matchMedia('(min-width: 960px)');
+  const show = (t: HTMLButtonElement | null) => tabs.forEach((x) => {
+    const on = x === t; x.setAttribute('aria-expanded', String(on));
+    const panel = document.getElementById(x.getAttribute('aria-controls') ?? ''); if (panel) panel.hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t.getAttribute('aria-expanded') === 'true' && !wide.matches ? null : t));
+    t.addEventListener('keydown', (e) => {
+      const next = e.key === 'ArrowDown' ? tabs[i + 1] : e.key === 'ArrowUp' ? tabs[i - 1] : e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length - 1] : null;
+      if (next) { e.preventDefault(); next.focus(); if (wide.matches) show(next); }
+    });
+  });
+  wide.addEventListener('change', () => { if (wide.matches && !tabs.some((x) => x.getAttribute('aria-expanded') === 'true')) show(tabs[0]); });
 }
 
 // Reveal images once

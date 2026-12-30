@@ -6,6 +6,7 @@ import { site } from '../data/site';
 import { projects } from '../data/projects';
 import { toolkit } from '../data/toolkit';
 import { credentials, experience } from '../data/credentials';
+import { breaks } from '../data/breaks';
 const base = import.meta.env.BASE_URL;
 const [smb, il] = projects;
 const smbShots = [
@@ -94,14 +95,42 @@ const ilShots = [
     </div>
   </section>
 
+  <section class="section" id="log" aria-labelledby="log-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="display" id="log-h">What broke, and how it got fixed</h2>
+        <p>Both projects keep a log of their own mistakes. These are ten entries from those logs, each with the cause, the fix and what I took from it. Practice tickets are marked as practice.</p>
+      </div>
+      <div class="breaks" data-breaks>
+        {breaks.map((b, i) => (
+          <div class="break">
+            <h3 class="break-h" data-a={b.layer}><button type="button" class="break-tab" id={`bt-${b.id}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`bp-${b.id}`}>
+              <span class="break-title">{b.title}</span><span class="break-where">{b.where}{b.practice ? ', practice ticket' : ''}</span>
+            </button></h3>
+            <div class="break-panel" id={`bp-${b.id}`} role="region" aria-labelledby={`bt-${b.id}`} hidden={i !== 0 ? true : undefined}>
+              <p class="break-panel-title">{b.title}</p>
+              <dl>
+                <div><dt>What happened</dt><dd>{b.symptom}</dd></div>
+                <div><dt>Why</dt><dd>{b.cause}</dd></div>
+                <div><dt>The fix</dt><dd>{b.fix}{b.code && <code class="break-code">{b.code}</code>}</dd></div>
+                <div><dt>What I took from it</dt><dd>{b.lesson}</dd></div>
+              </dl>
+              <a class="cta quiet" href={b.source} rel="noopener">See it in the repository <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="toolkit" aria-labelledby="toolkit-h">
     <div class="wrap">
       <div class="section-head">
         <h2 class="display" id="toolkit-h">Toolkit, with receipts</h2>
-        <p>Nothing here is listed without a place where it was used. Grey marks infrastructure work, blue marks software, split marks both. Move the control and the list follows.</p>
+        <p>Nothing here is listed without a place where it was used. Grey marks infrastructure work, blue marks software, split marks both. The list slopes from one side to the other the way the letters do. Move the control and it follows.</p>
       </div>
       <ul class="register">
-        {toolkit.map((t) => <li class="tool" data-a={t.layer}><h3>{t.name}</h3><p>{t.evidence}</p></li>)}
+        {toolkit.map((t, i) => <li class="tool" data-a={t.layer} style={`--i:${i};--n:${toolkit.length - 1}`}><h3>{t.name}</h3><p>{t.evidence}</p></li>)}
       </ul>
     </div>
   </section>

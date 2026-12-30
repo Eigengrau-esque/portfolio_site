@@ -2,6 +2,8 @@
 
 Branch `feat/portfolio-reimagined`, local commits only. Not pushed, not deployed. `main` and the live site are unchanged.
 
+Round 2 (branch `feat/portfolio-polish`, preview only): breakage log, sloped toolkit, hero depth, slimmer auto-hiding control, keyboard shortcuts. Lighthouse re-run: 100 on all four categories (local).
+
 Done: concept (Interlock), design system, home page, two case studies, 404, SEO metadata, sitemap, robots, OG image, docs.
 
 Excluded on purpose: OpsProof and Parabola (owner: still in progress, will return when ready for showcase).

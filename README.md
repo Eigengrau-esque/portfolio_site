@@ -18,10 +18,12 @@ Root domain (Vercel): `npm run build` and set `SITE_URL` to the final address.
 
 The AA monogram is two letters: grey (infrastructure) and blue (software). The site is built on that split. A slider, or dragging the monogram itself, weights the whole page between the two. The toolkit and credentials fade toward the chosen side, and every toolkit entry names the project or certificate that proves it. Case-study pages carry the layer a project belongs to as a large single-colour mark.
 
+Also on the page: a breakage log (ten real entries from the two projects' public logs), a toolkit that slopes diagonally like the letters, pointer depth in the hero (mouse only), and keyboard shortcuts `[` and `]` that move the control.
+
 ## Structure
 
 ```
-src/data/        site.ts, projects.ts, toolkit.ts, credentials.ts   (all content; edit here)
+src/data/        site.ts, projects.ts, toolkit.ts, credentials.ts, breaks.ts   (all content; edit here)
 src/components/  Mark (logo as two layers), Interlock (slider), Header, Footer, CaseHero
 src/pages/       index, work/smb-it-lab, work/ilicense, 404, sitemap.xml, robots.txt
 src/scripts/     main.ts (menu, Interlock, reveal, copy, offline-sync demo)
