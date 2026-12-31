@@ -259,3 +259,18 @@ if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
 }
 
 import './network';
+
+// Theme toggle
+document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch {}
+});
+// Lucban clock
+const clock = document.querySelector('[data-clock]');
+if (clock) {
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const tick = () => { clock.textContent = fmt.format(new Date()); };
+  tick(); setInterval(tick, 1000);
+}

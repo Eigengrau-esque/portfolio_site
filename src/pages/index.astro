@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Stack from '../components/Stack.astro';
+import Builds from '../components/Builds.astro';
+import Signal from '../components/Signal.astro';
 import Mark from '../components/Mark.astro';
 import Interlock from '../components/Interlock.astro';
 import { site } from '../data/site';
@@ -49,6 +52,7 @@ const ilShots = [
       <div>
         <h1 class="hero-name display" id="name"><span><i>Adrian</i></span><span><i>Almacen</i></span></h1>
         <p class="hero-role"><span data-role data-role-both={site.role}>{site.role}</span>, Lucban, Quezon</p>
+        <p class="clock">Lucban, PH &middot; UTC+8 &middot; <time data-clock>--:--:--</time></p>
       </div>
       <div class="links hero-links">
           <a href={`mailto:${site.email}`}>Email</a>
@@ -60,11 +64,13 @@ const ilShots = [
     </div>
   </section>
 
+  <Signal words="Mobile / Web / Network" />
+
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head">
         <h2 class="display" id="work-h">Selected work</h2>
-        <p>Two projects, one on each side of the line. Each links to a case study with the problems that came up and how they were handled.</p>
+        <p>Two case studies in depth, then the other builds.</p>
       </div>
 
       <article class="project project-smb" data-a={smb.layer} aria-labelledby="p-smb">
@@ -106,9 +112,13 @@ const ilShots = [
           <a class="cta quiet" href={il.links[1].href} rel="noopener">Trailer</a>
         </div>
       </article>
+      <Builds />
     </div>
   </section>
 
+
+  <Signal words="Build / Connect / Ship" />
+  <Stack />
 
   <section class="section" id="toolkit" aria-labelledby="toolkit-h">
     <div class="wrap">
@@ -135,7 +145,7 @@ const ilShots = [
       <div class="about">
         <div>
           <div class="prose">
-            <p>I&rsquo;m studying Information Technology at Southern Luzon State University in Lucban. My certifications cover PC servicing, networks and web fundamentals, and my projects are where I put them to work.</p>
+            <p>I&rsquo;m a student at Southern Luzon State University in Lucban. My certifications cover PC servicing, networks and web fundamentals, and my projects are where I put them to work.</p>
             <p>I document as I go. The server lab keeps an incident journal with seven entries, some real problems and some practice tickets, from a virtual machine that would not accept pasted commands to a user denied access to a department folder. The onboarding script previews its changes unless told to go live. iLicense&rsquo;s engineering notes record its bugs too, including one traced by logging taps on a real phone instead of guessing.</p>
             <p>iLicense was a team of three, and I led its development. It took First Place at the SLSU research colloquium in October 2026 and was recognized as Best Capstone Project. In my spare time I read and write, and I like building software that turns out to be useful to someone.</p>
           </div>

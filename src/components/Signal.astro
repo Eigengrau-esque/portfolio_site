@@ -1,0 +1,8 @@
+---
+interface Props { words: string }
+const { words } = Astro.props;
+---
+<div class="signal" aria-hidden="true">
+  <svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M80 0V30L110 60H620L650 30H1100V90" /><path d="M110 0V22L140 46H600L630 16H1130V90" /></svg>
+  <div class="marquee"><p>{words} / {words} / </p><p>{words} / {words} / </p></div>
+</div>

@@ -1,0 +1,30 @@
+---
+import * as si from 'simple-icons';
+const lanes: [string, [string, string?][]][] = [
+  ['Mobile and game', [['Unity','siUnity'],['C#'],['Android','siAndroid'],['Android Studio','siAndroidstudio'],['Java','siOpenjdk'],['XML']]],
+  ['Web', [['React','siReact'],['Next.js','siNextdotjs'],['TypeScript','siTypescript'],['JavaScript','siJavascript'],['HTML','siHtml5'],['CSS','siCss'],['Astro','siAstro'],['Playwright']]],
+  ['Data and cloud', [['SQLite','siSqlite'],['Firebase','siFirebase'],['MongoDB','siMongodb'],['Supabase','siSupabase'],['Google Maps API','siGooglemaps']]],
+  ['Network and systems', [['Cisco Packet Tracer','siCisco'],['Windows Server'],['Active Directory'],['PowerShell'],['Linux','siLinux'],['VirtualBox','siVirtualbox']]],
+  ['Design and 3D', [['Figma','siFigma'],['Blender','siBlender'],['Photoshop'],['Canva']]],
+  ['AI-assisted workflow', [['ChatGPT'],['Gemini'],['Claude'],['Antigravity'],['Git','siGit'],['GitHub','siGithub'],['VS Code']]],
+];
+const icons = si as unknown as Record<string, { path: string; hex: string } | undefined>;
+const colour = (hex: string) => {
+  const n = parseInt(hex, 16), l = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
+  return l < 70 || l > 200 ? 'var(--text)' : `#${hex}`;
+};
+---
+<section class="section stack" id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <div class="section-head"><h2 class="display" id="stack-h">The stack</h2></div>
+    <div class="lanes">
+      {lanes.map(([title, tools]) => (
+        <div class="lane"><h3>{title}</h3><ul>
+          {tools.map(([name, key]) => { const i = key ? icons[key] : undefined; return (
+            <li>{i ? <svg viewBox="0 0 24 24" aria-hidden="true" style={`fill:${colour(i.hex)}`}><path d={i.path} /></svg> : <b aria-hidden="true">{name.slice(0, 2)}</b>}{name}</li>
+          ); })}
+        </ul></div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -52,8 +52,9 @@ if (canvas && hero && portrait) {
   const adj = new Map<Node, { n: Node; e: Edge }[]>(nodes.map((n) => [n, []]));
   edges.forEach((e) => { adj.get(e.a)!.push({ n: e.b, e }); adj.get(e.b)!.push({ n: e.a, e }); });
 
-  const rgb = (l: Layer) => (l === 0 ? '123,135,148' : l === 1 ? '0,85,255' : '236,238,241');
-  const tint = (l: Layer) => (l === 0 ? '#a3aebb' : l === 1 ? '#78a0ff' : '#eceef1');
+  const rgb = (l: Layer) => (l === 0 ? '123,135,148' : l === 1 ? '0,85,255' : document.documentElement.dataset.theme === 'light' ? '18,23,32' : '236,238,241');
+  const light = () => document.documentElement.dataset.theme === 'light';
+  const tint = (l: Layer) => (l === 0 ? (light() ? '#4a5666' : '#a3aebb') : l === 1 ? (light() ? '#0047d6' : '#78a0ff') : (light() ? '#121720' : '#eceef1'));
 
   let W = 0, H = 0, hx = 0, hy = 0, ring = 90, mobile = false;
   let mix = 0.5;
@@ -191,13 +192,13 @@ if (canvas && hero && portrait) {
       if (t < 0) continue;
       const [x1, y1] = edgeEnd(p.e.a, p.e.b), [x2, y2] = edgeEnd(p.e.b, p.e.a);
       const k = p.fwd ? t : 1 - t, x = x1 + (x2 - x1) * k, y = y1 + (y2 - y1) * k;
-      ctx.fillStyle = p.faint ? 'rgba(200,220,255,.55)' : '#cfe0ff'; ctx.shadowColor = '#78a0ff'; ctx.shadowBlur = p.faint ? 4 : 10;
+      ctx.fillStyle = light() ? '#0047d6' : p.faint ? 'rgba(200,220,255,.55)' : '#cfe0ff'; ctx.shadowColor = '#78a0ff'; ctx.shadowBlur = p.faint ? 4 : 10;
       ctx.fillRect(x - 2.5, y - 2.5, 5, 5); ctx.shadowBlur = 0;
     }
     // portrait ring
     const ringLit = Math.max(0, 1 - (now - me.litAt) / 900);
     ctx.save(); ctx.translate(me.x, me.y); ctx.rotate(reduce ? 0 : now * 0.00006);
-    ctx.strokeStyle = `rgba(190,210,245,${0.28 + ringLit * 0.6})`; ctx.lineWidth = 1; ctx.setLineDash([2, 7]);
+    ctx.strokeStyle = `rgba(${light() ? '40,70,130' : '190,210,245'},${0.28 + ringLit * 0.6})`; ctx.lineWidth = 1; ctx.setLineDash([2, 7]);
     ctx.beginPath(); ctx.arc(0, 0, ring, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
     for (let i = 0; i < 4; i++) { ctx.rotate(Math.PI / 2); ctx.beginPath(); ctx.moveTo(ring - 6, 0); ctx.lineTo(ring + 6, 0); ctx.stroke(); }
     ctx.restore();
@@ -221,7 +222,7 @@ if (canvas && hero && portrait) {
       ctx.font = font(px);
       const text = n.label + (n.href ? '  \u2197' : '');
       const ly = n.y + r + px + 4;
-      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(15,17,20,.92)'; ctx.strokeText(text, n.x, ly);
+      ctx.lineWidth = 4; ctx.strokeStyle = light() ? 'rgba(244,246,249,.92)' : 'rgba(15,17,20,.92)'; ctx.strokeText(text, n.x, ly);
       ctx.globalAlpha = Math.min(1, (n.hub ? 1 : 0.8) * sc + k * 0.4); ctx.fillStyle = tint(n.layer); ctx.fillText(text, n.x, ly); ctx.globalAlpha = 1;
     }
     // pings
@@ -229,11 +230,11 @@ if (canvas && hero && portrait) {
       const p = pings[i], r = Math.max(0, (now - p.t) * 0.6);
       if (r > 780) { pings.splice(i, 1); continue; }
       const a = 1 - r / 780;
-      ctx.strokeStyle = `rgba(160,195,255,${a * 0.65})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.stroke();
-      ctx.strokeStyle = `rgba(160,195,255,${a * 0.25})`; ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.7, 0, 6.2832); ctx.stroke();
+      ctx.strokeStyle = `rgba(${light() ? '0,71,214' : '160,195,255'},${a * 0.65})`; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.stroke();
+      ctx.strokeStyle = `rgba(${light() ? '0,71,214' : '160,195,255'},${a * 0.25})`; ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.7, 0, 6.2832); ctx.stroke();
     }
     // probe ring at the cursor
-    if (over && !mobile) { ctx.strokeStyle = 'rgba(190,210,245,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(mx, my, hover ? 16 : 9, 0, 6.2832); ctx.stroke(); }
+    if (over && !mobile) { ctx.strokeStyle = light() ? 'rgba(40,70,130,.4)' : 'rgba(190,210,245,.35)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(mx, my, hover ? 16 : 9, 0, 6.2832); ctx.stroke(); }
   };
 
   // Loop control

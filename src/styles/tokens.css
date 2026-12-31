@@ -53,3 +53,12 @@
   --dur-3: 720ms;
   --stagger: 90ms;
 }
+
+/* Light: cool drafting paper */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f4f6f9; --surface: #e9eef5; --surface-2: #dfe6f0; --line: #cbd4e1; --line-strong: #a9b5c6;
+  --text: #121720; --text-2: #3d4757; --text-3: #566173;
+  --infra-text: #4a5666; --soft-text: #0047d6; --focus: #0047d6; --selection: #bcd0ff;
+  --ok: #17703c; --warn: #7a5600; --error: #b3261e;
+}
