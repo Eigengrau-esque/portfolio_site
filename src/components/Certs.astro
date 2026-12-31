@@ -1,0 +1,5 @@
+---
+const b = import.meta.env.BASE_URL;
+const certs = [['ncii','Computer Systems Servicing NC II'],['hw','Computer Hardware Basics'],['js','JavaScript Essentials 1'],['css','CSS Essentials'],['html','HTML Essentials'],['asean','AI Ready ASEAN'],['dict','PRESS START: Game Development']];
+---
+<div class="wrap certs">{certs.map(([f, n]) => <figure class="zoom"><img src={`${b}img/cert-${f}.webp`} alt={`${n} certificate, top section`} width="640" height="284" loading="lazy" /><figcaption>{n}</figcaption></figure>)}</div>

@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import Certs from '../components/Certs.astro';
 import Stack from '../components/Stack.astro';
 import Builds from '../components/Builds.astro';
 import Signal from '../components/Signal.astro';
@@ -42,7 +44,7 @@ const ilShots = [
     </ul>
     <figure class="hero-portrait" data-portrait style={`--pic:url(${base}img/portrait.webp)`}>
       <div class="f-box">
-        <img src={`${base}img/portrait.webp`} width="720" height="654" alt="Portrait of Adrian Almacen in a dark suit and tie" fetchpriority="high" decoding="async" />
+        <img src={`${base}img/portrait.webp`} srcset={`${base}img/portrait-480.webp 480w, ${base}img/portrait.webp 720w`} sizes="(max-width: 760px) 240px, 420px" width="720" height="654" alt="Portrait of Adrian Almacen in a dark suit and tie" fetchpriority="high" decoding="async" />
         <i class="f-tint"></i>
         <div class="f-color" aria-hidden="true"><i class="f-img f-img-color"></i></div>
       </div>
@@ -69,8 +71,8 @@ const ilShots = [
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="display" id="work-h">Selected work</h2>
-        <p>Two case studies in depth, then the other builds.</p>
+        <h2 class="display" id="work-h">Things I’ve built</h2>
+        <p>Apps, sites, a server lab and design work. Have a look around.</p>
       </div>
 
       <article class="project project-smb" data-a={smb.layer} aria-labelledby="p-smb">
@@ -98,7 +100,7 @@ const ilShots = [
           <div>
             <Mark class="project-glyph" />
             <h3 id="p-il"><a class="title-link" href={`${base}work/${il.slug}/`}>{il.title}<span class="arrow" aria-hidden="true">&#8599;</span></a></h3>
-            <p class="project-meta">{il.kind}. {il.role}</p>
+            <p class="project-meta">{il.kind}</p>
             <p class="project-summary">{il.summary}</p>
           </div>
           <dl class="facts">{il.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
@@ -113,6 +115,7 @@ const ilShots = [
         </div>
       </article>
       <Builds />
+    <Gallery />
     </div>
   </section>
 
@@ -167,6 +170,7 @@ const ilShots = [
         ))}
       </div>
     </div>
+    <Certs />
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">

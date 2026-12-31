@@ -1,3 +1,4 @@
+import './fabric';
 // Small, dependency-free behaviour: header, menu, Interlock control, reveal, copy-to-clipboard.
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -320,3 +321,35 @@ document.querySelectorAll<HTMLElement>('.project, .builds li, .lane').forEach((c
     c.style.setProperty('--y', `${e.clientY - r.top}px`);
   });
 });
+
+// Press and hold an image to magnify it
+document.querySelectorAll<HTMLElement>('.zoom, .phones img, .webshots img, .shot .media, .strip figure').forEach((el) => {
+  let timer = 0;
+  const img = el instanceof HTMLImageElement ? el : el.querySelector('img')!;
+  const at = (e: PointerEvent) => {
+    const r = img.getBoundingClientRect();
+    img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+  };
+  const stop = () => { clearTimeout(timer); el.classList.remove('held', 'holding'); };
+  el.addEventListener('pointerdown', (e) => { at(e); el.classList.add('holding'); timer = window.setTimeout(() => el.classList.add('held'), 250); });
+  el.addEventListener('pointermove', (e) => { if (el.classList.contains('held')) at(e); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => el.addEventListener(n, stop));
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+});
+// Reach out panel
+const fab = document.createElement('button');
+fab.className = 'reach'; fab.type = 'button'; fab.textContent = 'Reach out';
+const box = document.createElement('dialog');
+box.className = 'reach-box'; box.setAttribute('aria-label', 'Reach out');
+box.innerHTML = '<h2>Say hello</h2><p>Have a project, a role or a question? Pick whichever suits you.</p><div></div><form method="dialog"><button>Close</button></form>';
+['a[href^="mailto:"]', 'a[href*="linkedin.com"]', 'a[href*="github.com"]'].forEach((q) => {
+  const a = document.querySelector<HTMLAnchorElement>(q);
+  if (!a) return;
+  const link = document.createElement('a');
+  link.href = a.href;
+  link.textContent = q.includes('mailto') ? 'Email me' : q.includes('linkedin') ? 'LinkedIn' : 'GitHub';
+  box.querySelector('div')!.append(link);
+});
+fab.addEventListener('click', () => box.showModal());
+box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+document.body.append(fab, box);

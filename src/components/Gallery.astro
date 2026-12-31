@@ -1,0 +1,13 @@
+---
+const b = import.meta.env.BASE_URL;
+const set = (p: string, list: [string, string][]) => list.map(([f, alt]) => ({ src: `${b}img/${p}-${f}.webp`, alt }));
+const groups = [
+  { id: 'batangas', title: 'Batangas Cultural Heritage', text: 'A mobile guide to heritage sites in Batangas. Search and filter the list, find a site on the map, then read its story. Maps run on the Google Maps API.', cls: 'phones-4', items: set('bh', [['login','Welcome screen'],['list','List of heritage sites with filters'],['map','Map view with Taal Basilica'],['detail','Details page for Taal Basilica']]) },
+  { id: 'partyvault', title: 'Party Vault Eventures', text: 'Graphic Designer, January to July 2026, remote contract. Social media and publication graphics for client events.', cls: 'posts', items: set('pv', [['1','Wedding booking graphic'],['2','Full service events graphic'],['3','Graduation planning graphic']]) },
+  { id: 'jafi', title: 'JAFI', text: 'School project. Promotional posters for seasonal treats, launches and sales.', cls: 'posters', items: set('jf', [['brownies','New brownies poster'],['croissant','Croissant Day poster'],['macaron','Christmas macarons poster'],['sale','Anniversary sale poster']]) },
+];
+---
+<div class="gallery">
+  {groups.map((g) => <article class="case" id={`p-${g.id}`}><h3 class="display">{g.title}</h3><p>{g.text}</p><div class={g.cls}>{g.items.map((i) => <figure class="zoom"><img src={i.src} alt={i.alt} loading="lazy" decoding="async" /></figure>)}</div></article>)}
+  <p class="hint">Press and hold any image to look closer.</p>
+</div>

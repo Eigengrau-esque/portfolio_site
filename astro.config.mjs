@@ -6,6 +6,7 @@ const site = process.env.SITE_URL ?? 'https://eigengrau-esque.github.io';
 
 export default defineConfig({
   site,
+  build: { inlineStylesheets: 'always' },
   base,
   trailingSlash: 'always',
   build: { inlineStylesheets: 'auto' },
