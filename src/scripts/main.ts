@@ -336,20 +336,66 @@ document.querySelectorAll<HTMLElement>('.zoom, .phones img, .webshots img, .shot
   ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => el.addEventListener(n, stop));
   el.addEventListener('contextmenu', (e) => e.preventDefault());
 });
-// Reach out panel
+// Reach out panel. Add the phone number below to show the call option.
+const PHONE = '';
+const mail = document.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
+const address = mail?.getAttribute('href')?.slice(7).split('?')[0] ?? '';
+const linkedin = document.querySelector<HTMLAnchorElement>('a[href*="linkedin.com"]')?.href;
 const fab = document.createElement('button');
-fab.className = 'reach'; fab.type = 'button'; fab.textContent = 'Reach out';
+fab.className = 'reach'; fab.type = 'button'; fab.innerHTML = '<i></i>Reach out';
 const box = document.createElement('dialog');
 box.className = 'reach-box'; box.setAttribute('aria-label', 'Reach out');
-box.innerHTML = '<h2>Say hello</h2><p>Have a project, a role or a question? Pick whichever suits you.</p><div></div><form method="dialog"><button>Close</button></form>';
-['a[href^="mailto:"]', 'a[href*="linkedin.com"]', 'a[href*="github.com"]'].forEach((q) => {
-  const a = document.querySelector<HTMLAnchorElement>(q);
-  if (!a) return;
-  const link = document.createElement('a');
-  link.href = a.href;
-  link.textContent = q.includes('mailto') ? 'Email me' : q.includes('linkedin') ? 'LinkedIn' : 'GitHub';
-  box.querySelector('div')!.append(link);
+const row = (href: string, title: string, note: string) => `<a href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}><i></i><span><b>${title}</b><small>${note}</small></span><em>&#8599;</em></a>`;
+box.innerHTML = `<h2>Say hello</h2><p>Have a project, a role or a question? Pick a line.</p><div>${[
+  address && row(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(address)}`, 'Write in Gmail', address),
+  address && row(`mailto:${address}`, 'Open mail app', 'Uses your default mail program'),
+  PHONE && row(`tel:${PHONE.replace(/\s/g, '')}`, 'Call or text', PHONE),
+  linkedin && row(linkedin, 'LinkedIn', 'Connect or send a message'),
+].filter(Boolean).join('')}</div><button type="button" data-copy>Copy email address</button><form method="dialog"><button>Close</button></form>`;
+box.querySelector('[data-copy]')!.addEventListener('click', async (e) => {
+  const btn = e.currentTarget as HTMLButtonElement;
+  try { await navigator.clipboard.writeText(address); btn.textContent = 'Copied'; }
+  catch { btn.textContent = address; }
 });
 fab.addEventListener('click', () => box.showModal());
 box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+document.querySelectorAll('a[href^="mailto:"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); box.showModal(); }));
 document.body.append(fab, box);
+
+// Back to top as a node button
+document.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => {
+  if (a.textContent?.trim() === 'Back to top') { a.classList.add('to-top'); a.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V7M7 16l9-9 9 9"/><path class="n" d="M16 27h.1M16 7h.1M7 16h.1M25 16h.1"/></svg><span>Back to top</span>'; }
+});
+// Node frames and the image viewer
+const viewer = document.createElement('dialog');
+viewer.className = 'viewer';
+viewer.setAttribute('aria-label', 'Image viewer');
+viewer.innerHTML = '<img alt=""><p></p><div><button type="button" data-step="-1">&#8592; Previous</button><button type="button" data-close>Close</button><button type="button" data-step="1">Next &#8594;</button></div>';
+document.body.append(viewer);
+const big = viewer.querySelector('img')!;
+const shots = [...document.querySelectorAll<HTMLImageElement>('.phones img, .webshots img, .shot img, .strip img, .zoom img, .photo img')];
+let at = 0;
+const open = (i: number) => {
+  at = (i + shots.length) % shots.length;
+  big.src = shots[at].currentSrc || shots[at].src; big.alt = shots[at].alt;
+  big.classList.remove('max');
+  viewer.querySelector('p')!.textContent = shots[at].alt;
+  if (!viewer.open) viewer.showModal();
+};
+shots.forEach((img, i) => {
+  const host = img.closest<HTMLElement>('figure:not(.strip figure), .media') ?? document.createElement('span');
+  if (!host.isConnected) { img.before(host); host.append(img); }
+  (img.closest<HTMLElement>('.strip figure, .shot') ? img.parentElement! : host).classList.add('node-frame');
+  let down = 0;
+  img.tabIndex = 0;
+  img.addEventListener('pointerdown', () => { down = Date.now(); });
+  img.addEventListener('click', () => { if (Date.now() - down < 250) open(i); });
+  img.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(i); });
+});
+viewer.addEventListener('click', (e) => {
+  const t = e.target as HTMLElement;
+  if (t === viewer || t.hasAttribute('data-close')) viewer.close();
+  else if (t.dataset.step) open(at + Number(t.dataset.step));
+  else if (t === big) big.classList.toggle('max');
+});
+viewer.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') open(at - 1); if (e.key === 'ArrowRight') open(at + 1); });
