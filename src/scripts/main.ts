@@ -274,3 +274,49 @@ if (clock) {
   const tick = () => { clock.textContent = fmt.format(new Date()); };
   tick(); setInterval(tick, 1000);
 }
+
+// Patch panel: draw cables between tools and the projects that use them
+const patch = document.querySelector<HTMLElement>('[data-patch]');
+if (patch) {
+  const svg = patch.querySelector<SVGSVGElement>('.cables')!;
+  const status = patch.querySelector('[data-status]')!;
+  const tools = [...patch.querySelectorAll<HTMLElement>('[data-tool]')];
+  const ports = [...patch.querySelectorAll<HTMLElement>('[data-port]')];
+  let picked: HTMLElement | null = null;
+  const show = (el: HTMLElement | null) => {
+    const project = el?.dataset.project;
+    const on = el ? (project ? tools.filter((t) => t.dataset.used!.split(' ').includes(project)) : [el]) : [];
+    const ids = project ? [project] : (el?.dataset.used?.split(' ').filter(Boolean) ?? []);
+    tools.forEach((t) => t.classList.toggle('lit', on.includes(t)));
+    ports.forEach((p) => p.classList.toggle('lit', ids.includes(p.dataset.port!)));
+    patch.classList.toggle('active', !!el);
+    const box = patch.getBoundingClientRect();
+    svg.innerHTML = on.flatMap((t) => ports.filter((p) => ids.includes(p.dataset.port!)).map((p) => {
+      const a = t.getBoundingClientRect(), b = p.getBoundingClientRect();
+      const x1 = a.left + a.width / 2 - box.left, y1 = a.top - box.top, x2 = b.left + b.width / 2 - box.left, y2 = b.bottom - box.top, m = (y1 + y2) / 2;
+      return `<path pathLength="1" d="M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}"/>`;
+    })).join('');
+    const names = ports.filter((p) => ids.includes(p.dataset.port!)).map((p) => p.querySelector('button')!.textContent);
+    status.textContent = !el ? '\u00a0' : project ? `${el.textContent}: ${on.map((t) => t.dataset.tool).join(', ')}` : `${el.dataset.tool}: ${names.join(', ') || 'not in a showcased project yet'}`;
+  };
+  patch.querySelectorAll<HTMLElement>('button').forEach((b) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(b); });
+    b.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') show(picked); });
+    b.addEventListener('focus', () => show(b));
+    b.addEventListener('click', () => {
+      picked = picked === b ? null : b;
+      patch.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === picked)));
+      show(picked);
+    });
+  });
+  addEventListener('resize', () => show(picked));
+}
+// Pointer glow on project cards
+document.querySelectorAll<HTMLElement>('.project, .builds li, .lane').forEach((c) => {
+  c.classList.add('glow');
+  c.addEventListener('pointermove', (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', `${e.clientX - r.left}px`);
+    c.style.setProperty('--y', `${e.clientY - r.top}px`);
+  });
+});

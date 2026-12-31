@@ -120,24 +120,7 @@ const ilShots = [
   <Signal words="Build / Connect / Ship" />
   <Stack />
 
-  <section class="section" id="toolkit" aria-labelledby="toolkit-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="display" id="toolkit-h">Toolkit, with receipts</h2>
-        <p>Nothing here is listed without a place where it was used. Grey frames infrastructure work, blue frames software, and the middle frame holds what applies to both. Use the Infra, Both and Soft switch in the header and the panels follow.</p>
-      </div>
-      <div class="panels">
-        {panels.map((pn) => (
-          <section class="panel" data-rim data-a={pn.layer} aria-labelledby={`pn-${pn.id}`}>
-            <header class="panel-head"><h3 id={`pn-${pn.id}`}>{pn.title}</h3><p>{pn.note}</p></header>
-            <ul class="tiles">
-              {pn.tools.map((t) => <li class="tile" data-rim><span class="glyph" aria-hidden="true">{t.glyph}</span><h4>{t.name}</h4><p>{t.evidence}</p></li>)}
-            </ul>
-          </section>
-        ))}
-      </div>
-    </div>
-  </section>
+  
 
   <section class="section" id="background" aria-labelledby="bg-h">
     <div class="wrap">

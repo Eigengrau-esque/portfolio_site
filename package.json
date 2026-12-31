@@ -16,6 +16,8 @@
     "astro": "^6.0.1"
   },
   "devDependencies": {
+    "@lobehub/icons-static-svg": "1.40",
+    "devicon": "2.16",
     "simple-icons": "^15.22.0"
   }
 }

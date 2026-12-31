@@ -1,30 +1,37 @@
 ---
+import fs from 'node:fs';
 import * as si from 'simple-icons';
-const lanes: [string, [string, string?][]][] = [
-  ['Mobile and game', [['Unity','siUnity'],['C#'],['Android','siAndroid'],['Android Studio','siAndroidstudio'],['Java','siOpenjdk'],['XML']]],
-  ['Web', [['React','siReact'],['Next.js','siNextdotjs'],['TypeScript','siTypescript'],['JavaScript','siJavascript'],['HTML','siHtml5'],['CSS','siCss'],['Astro','siAstro'],['Playwright']]],
-  ['Data and cloud', [['SQLite','siSqlite'],['Firebase','siFirebase'],['MongoDB','siMongodb'],['Supabase','siSupabase'],['Google Maps API','siGooglemaps']]],
-  ['Network and systems', [['Cisco Packet Tracer','siCisco'],['Windows Server'],['Active Directory'],['PowerShell'],['Linux','siLinux'],['VirtualBox','siVirtualbox']]],
-  ['Design and 3D', [['Figma','siFigma'],['Blender','siBlender'],['Photoshop'],['Canva']]],
-  ['AI-assisted workflow', [['ChatGPT'],['Gemini'],['Claude'],['Antigravity'],['Git','siGit'],['GitHub','siGithub'],['VS Code']]],
-];
+const nm = (p: string) => `${process.cwd()}/node_modules/${p}`;
 const icons = si as unknown as Record<string, { path: string; hex: string } | undefined>;
-const colour = (hex: string) => {
-  const n = parseInt(hex, 16), l = 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255);
-  return l < 70 || l > 200 ? 'var(--text)' : `#${hex}`;
+const logo = (key: string) => {
+  let svg = '';
+  for (const p of [`devicon/icons/${key}/${key}-original.svg`, `devicon/icons/${key}/${key}-plain.svg`, `@lobehub/icons-static-svg/icons/${key}.svg`]) {
+    if (!svg && fs.existsSync(nm(p))) svg = fs.readFileSync(nm(p), 'utf8');
+  }
+  const i = icons[key];
+  if (!svg && i) svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#${i.hex}"><path d="${i.path}"/></svg>`;
+  if (!svg) console.warn('no logo', key);
+  return svg && `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 };
+const projects = [['ilicense','iLicense','#p-il'],['resqmart','ResQMart','#p-resqmart'],['hook','Hook','#p-hook'],['smb','SMB IT Lab','#p-smb']];
+type Tool = [string, string, string?];
+const lanes: [string, Tool[]][] = [
+  ['Mobile and game', [['Unity','unity','ilicense'],['C#','csharp','ilicense'],['Android','android','ilicense hook'],['Android Studio','androidstudio','hook'],['Java','java','hook'],['XML','xml','hook']]],
+  ['Web', [['React','react'],['Next.js','nextjs'],['TypeScript','typescript'],['JavaScript','javascript','resqmart'],['HTML','html5','resqmart'],['CSS','css3','resqmart'],['Astro','astro'],['Playwright','playwright']]],
+  ['Data and cloud', [['SQLite','sqlite','ilicense'],['Firebase','firebase','ilicense'],['MongoDB','mongodb'],['Supabase','supabase'],['Google Maps API','siGooglemaps']]],
+  ['Network and systems', [['Cisco Packet Tracer','siCisco'],['Windows Server','windows11','smb'],['Active Directory','windows8','smb'],['PowerShell','powershell','smb'],['Linux','linux'],['VirtualBox','siVirtualbox','smb']]],
+  ['Design and 3D', [['Figma','figma'],['Blender','blender','ilicense'],['Photoshop','photoshop'],['Canva','canva']]],
+  ['AI-assisted workflow', [['ChatGPT','openai'],['Gemini','gemini-color'],['Claude','claude-color'],['Antigravity','antigravity-color'],['Git','git'],['GitHub','github'],['VS Code','vscode']]],
+];
 ---
-<section class="section stack" id="stack" aria-labelledby="stack-h">
-  <div class="wrap">
-    <div class="section-head"><h2 class="display" id="stack-h">The stack</h2></div>
+<section class="section stack" id="toolkit" aria-labelledby="stack-h">
+  <div class="wrap patch" data-patch>
+    <div class="section-head"><h2 class="display" id="stack-h">The patch panel</h2><p>Select a tool to see which project it runs in, or select a project to light up its tools.</p></div>
+    <div class="ports">{projects.map(([id, name, href]) => <span class="port" data-port={id}><button type="button" data-project={id} aria-pressed="false">{name}</button><a href={href} aria-label={`Go to ${name}`}>&#8599;</a></span>)}</div>
+    <p class="patch-status" role="status" data-status>&nbsp;</p>
+    <svg class="cables" aria-hidden="true"></svg>
     <div class="lanes">
-      {lanes.map(([title, tools]) => (
-        <div class="lane"><h3>{title}</h3><ul>
-          {tools.map(([name, key]) => { const i = key ? icons[key] : undefined; return (
-            <li>{i ? <svg viewBox="0 0 24 24" aria-hidden="true" style={`fill:${colour(i.hex)}`}><path d={i.path} /></svg> : <b aria-hidden="true">{name.slice(0, 2)}</b>}{name}</li>
-          ); })}
-        </ul></div>
-      ))}
+      {lanes.map(([title, tools]) => <div class="lane"><h3>{title}</h3><ul>{tools.map(([name, key, used]) => { const src = logo(key); return <li><button type="button" data-tool={name} data-used={used ?? ''} aria-pressed="false"><i>{src ? <img src={src} alt="" width="22" height="22" /> : name.slice(0, 2)}</i>{name}</button></li>; })}</ul></div>)}
     </div>
   </div>
 </section>

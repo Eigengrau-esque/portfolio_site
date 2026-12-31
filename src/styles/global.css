@@ -384,3 +384,39 @@ body { background-image: linear-gradient(color-mix(in srgb, var(--line) 45%, tra
 .webshots img { width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 10px; }
 .webshots img:first-child { grid-column: 1 / -1; }
 @media (max-width: 640px) { .webshots { grid-template-columns: minmax(0, 1fr); } }
+
+/* Overlap fix: keep screenshot strip inside its card */
+.project-il .strip { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+.marquee p { font-size: clamp(2rem, 5vw, 4rem); }
+.theme-btn { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; padding: 0; }
+.theme-btn svg { width: 24px; height: 24px; overflow: visible; }
+.theme-btn .core { fill: var(--soft-text); transition: r .35s; }
+.theme-btn .rays { stroke: var(--soft-text); stroke-width: 1.5; stroke-linecap: round; transform-origin: 16px 16px; transition: transform .5s, opacity .35s; }
+.theme-btn .n { stroke-width: 4; }
+.theme-btn .bite { transition: transform .4s; transform: translate(12px, -12px); }
+:root:not([data-theme='light']) .theme-btn .bite { transform: none; }
+:root:not([data-theme='light']) .theme-btn .core { r: 11px; }
+:root:not([data-theme='light']) .theme-btn .rays { opacity: 0; transform: rotate(-90deg) scale(.4); }
+.patch { position: relative; }
+.ports { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; position: relative; z-index: 2; }
+.port { display: flex; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); transition: border-color .2s, box-shadow .2s; }
+.port button { flex: 1; min-width: 0; background: none; border: 0; color: var(--text); font: 700 1rem var(--font-display); padding: .9rem .5rem; cursor: pointer; }
+.port a { display: grid; place-items: center; padding: 0 .7rem; color: var(--soft-text); }
+.port.lit { border-color: var(--soft); box-shadow: 0 0 0 3px var(--soft), 0 0 28px var(--soft); }
+.patch-status { min-height: 4.5em; margin: .75rem 0; font: .85rem var(--font-data); color: var(--text-2); }
+.cables { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; fill: none; stroke: var(--soft-text); stroke-width: 2; z-index: 1; }
+.cables path { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) { .cables path { animation: plug .45s ease-out; } }
+@keyframes plug { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.lanes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ports { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .lanes { grid-template-columns: minmax(0, 1fr); } }
+.lane li { padding: 0; border: 0; background: none; }
+.lane button { display: flex; align-items: center; gap: .5rem; font: .82rem var(--font-data); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: .35rem .7rem .35rem .35rem; cursor: pointer; transition: transform .2s, opacity .2s, border-color .2s; }
+.lane button:hover { transform: translateY(-2px); border-color: var(--soft); }
+.lane i { display: grid; place-items: center; width: 2rem; height: 2rem; background: #fff; color: #121720; border-radius: 7px; font-style: normal; }
+.lane i img { width: 22px; height: 22px; object-fit: contain; }
+.patch.active .lane button:not(.lit) { opacity: .4; }
+.lane button.lit { border-color: var(--soft); box-shadow: 0 0 16px var(--soft); }
+.glow:hover { background-image: radial-gradient(320px circle at var(--x) var(--y), rgb(80 140 255 / .18), transparent 70%); }
+.lane h3 { position: relative; z-index: 2; width: fit-content; background: var(--surface); padding-right: .4rem; }

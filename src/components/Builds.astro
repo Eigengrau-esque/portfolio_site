@@ -2,13 +2,10 @@
 const builds = [
   { name: 'Hook', tag: 'Android', text: 'Ordering app for a seafood restaurant concept. School project, 2025, built solo.', tech: 'Android Studio, Java, XML', logo: 'logo-hook', shots: ['splash', 'login', 'home', 'menu', 'checkout'] },
   { name: 'ResQMart', tag: 'Web', text: 'Online store for emergency kits, sorted by hazard, with a custom kit builder. School project, 2026. I led the team and developed it.', tech: 'HTML, CSS, JavaScript', logo: 'logo-rqm', web: [['home', 'ResQMart home page: Prepare today, be ready tomorrow'], ['hazards', 'Shop by disaster: typhoon, earthquake, flood and ashfall'], ['builder', 'Kit builder for choosing items one by one']], href: 'https://resqmart-website.vercel.app/' },
-  { name: 'EaseSakay', tag: 'PWA', text: 'Real-time e-jeepney tracking and fleet management for LGTSMPC.', tech: 'Progressive web app' },
-  { name: 'PEL campus network', tag: 'Network', text: 'Eight-campus network proposal for Paaralang Elementarya ng Lucban.', tech: 'Cisco Packet Tracer, OSPF, Frame Relay' },
-  { name: 'Lubuntu RBAC lab', tag: 'Systems', text: 'Role-based users, groups and shared folders on a virtual server.', tech: 'Lubuntu, VirtualBox' },
 ];
 const base = import.meta.env.BASE_URL;
 ---
 <div class="builds">
   <h3 class="display">More builds</h3>
-  <ul>{builds.map((b) => <li class={b.logo ? 'feature' : ''}>{b.logo && <img class="logo" src={`${base}img/${b.logo}.webp`} alt="" loading="lazy" />}<span>{b.tag}</span><h4>{b.href ? <a href={b.href} rel="noopener">{b.name} &#8599;</a> : b.name}</h4><p>{b.text}</p><small>{b.tech}</small>{b.web && <div class="webshots">{b.web.map(([n, alt]) => <img src={`${base}img/rqm-${n}.webp`} alt={alt} width="1350" height="595" loading="lazy" />)}</div>}{b.shots && <div class="phones" tabindex="0" role="group" aria-label="Hook screenshots">{b.shots.map((n) => <img src={`${base}img/hook-${n}.webp`} alt={`Hook ${n} screen`} width="450" height="1000" loading="lazy" />)}</div>}</li>)}</ul>
+  <ul>{builds.map((b) => <li class="feature" id={`p-${b.name.toLowerCase()}`}>{b.logo && <img class="logo" src={`${base}img/${b.logo}.webp`} alt="" loading="lazy" />}<span>{b.tag}</span><h4>{b.href ? <a href={b.href} rel="noopener">{b.name} &#8599;</a> : b.name}</h4><p>{b.text}</p><small>{b.tech}</small>{b.web && <div class="webshots">{b.web.map(([n, alt]) => <img src={`${base}img/rqm-${n}.webp`} alt={alt} width="1350" height="595" loading="lazy" />)}</div>}{b.shots && <div class="phones" tabindex="0" role="group" aria-label="Hook screenshots">{b.shots.map((n) => <img src={`${base}img/hook-${n}.webp`} alt={`Hook ${n} screen`} width="450" height="1000" loading="lazy" />)}</div>}</li>)}</ul>
 </div>
